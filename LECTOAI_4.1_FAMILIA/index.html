@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#eaf8f4">
+<title>LECTOAI | Aprender a tu ritmo</title>
+<style>
+:root{--ink:#25354b;--muted:#718096;--teal:#20a58f;--teal-dark:#137d70;--mint:#e8f8f3;--coral:#ff896f;--coral-soft:#fff0eb;--purple:#8273d8;--purple-soft:#f0edff;--yellow:#ffc95c;--yellow-soft:#fff7df;--blue:#6ba8ee;--blue-soft:#edf5ff;--line:#e8edf2;--white:#fff;--shadow:0 16px 45px rgba(39,65,85,.09);--radius:23px;--read-size:21px;--read-leading:1.7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7fafc;color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(32,165,143,.35);outline-offset:2px}
+.topbar{height:76px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,70px);position:sticky;top:0;z-index:30}.brand{display:flex;align-items:center;gap:11px;border:0;background:none;padding:0;text-align:left}.brand-mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#baf0df,#80d9c4);display:grid;place-items:center;font-size:27px}.brand-name{font-weight:950;letter-spacing:.07em;font-size:19px;color:#187f73;line-height:1.1}.brand-tag{font-size:10px;color:#83939c;margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.navlinks{display:flex;align-items:center;gap:5px}.navlinks button{border:0;background:transparent;color:#718096;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:800}.navlinks button.active,.navlinks button:hover{background:var(--mint);color:var(--teal-dark)}.user-chip{display:flex;align-items:center;gap:8px;background:#f4f7f9;border:1px solid var(--line);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:850}.user-dot{width:27px;height:27px;border-radius:50%;background:#ffe5b5;display:grid;place-items:center}.menu-toggle{display:none;border:0;background:var(--mint);border-radius:12px;padding:9px 12px;font-size:20px}
+main{max-width:1200px;margin:0 auto;padding:32px 23px 70px}.page{animation:fade .25s ease}@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,4.4vw,47px);line-height:1.08;letter-spacing:-.045em;margin:15px 0 12px}h2{font-size:25px;letter-spacing:-.03em;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}p{color:var(--muted);line-height:1.65}.muted{color:var(--muted)}.small{font-size:12px}.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-dark);background:var(--mint);padding:8px 12px;border-radius:999px}
+.btn{border:0;border-radius:14px;padding:12px 17px;font-weight:850;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.17s transform,.17s box-shadow}.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(32,165,143,.16)}.btn-primary{background:var(--teal);color:#fff}.btn-dark{background:var(--ink);color:#fff}.btn-soft{background:var(--mint);color:var(--teal-dark)}.btn-white{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn-coral{background:var(--coral);color:#fff}.btn-small{padding:9px 12px;font-size:11px;border-radius:11px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 25px rgba(39,65,85,.035)}.card-pad{padding:22px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;background:linear-gradient(120deg,#e9faf4,#f1f3ff 58%,#fff2e9);border-radius:32px;padding:clamp(25px,5vw,52px);overflow:hidden}.hero-copy{max-width:600px}.hero h1 span{color:var(--teal)}.hero-copy p{font-size:15px;max-width:530px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-art{display:flex;justify-content:center;align-items:center;position:relative;min-height:280px}.orbit{width:min(100%,330px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#d6f5e9 9% 48%,#b9e9dc 49% 100%);display:grid;place-items:center;box-shadow:inset 0 -12px 30px rgba(32,165,143,.08)}.owl{font-size:clamp(110px,16vw,170px);filter:drop-shadow(0 16px 12px rgba(56,92,83,.15))}.float-bubble{position:absolute;background:#fff;border-radius:16px;padding:10px 13px;box-shadow:var(--shadow);font-size:12px;font-weight:850}.bubble-one{top:10%;left:0}.bubble-two{bottom:12%;right:0}.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.feature{padding:19px;display:flex;gap:12px}.feature-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex-shrink:0}.bg-mint{background:var(--mint)}.bg-coral{background:var(--coral-soft)}.bg-purple{background:var(--purple-soft)}.bg-yellow{background:var(--yellow-soft)}.bg-blue{background:var(--blue-soft)}.feature p{font-size:12px;margin:0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:32px 0 16px}.section-head p{margin:0;font-size:13px}
+.portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:22px}.portal-card{padding:25px;cursor:pointer;text-align:left;transition:.2s;border:2px solid transparent}.portal-card:hover{transform:translateY(-4px);border-color:#9ce3d3;box-shadow:var(--shadow)}.portal-visual{height:135px;border-radius:18px;display:grid;place-items:center;font-size:76px;margin-bottom:17px}.portal-card p{font-size:13px;min-height:43px}.auth-card{max-width:600px;margin:20px auto;padding:clamp(22px,4vw,34px)}.form-stack{display:grid;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;font-weight:850;color:#4c5c70}.field input,.field select{width:100%;border:1px solid #dfe7ed;background:#fbfdfe;border-radius:13px;padding:13px 14px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#68cbb7;box-shadow:0 0 0 3px rgba(32,165,143,.1)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}.check-row{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.5;color:var(--muted)}.check-row input{width:auto;margin-top:2px}.form-error{padding:12px 14px;border-radius:12px;background:#fff0ec;color:#b84f42;font-size:12px;font-weight:700}.form-success{padding:12px 14px;border-radius:12px;background:#e9fbf3;color:#187d60;font-size:12px;font-weight:700}.auth-note{background:#f4f8fb;border-radius:14px;padding:13px;font-size:11px;color:#6e7c8c;line-height:1.55}
+.dashboard-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#e9faf4,#f4f2ff);padding:25px 29px;border-radius:27px;margin-bottom:17px}.dashboard-hero h1{font-size:30px;margin:9px 0}.mascot-mini{font-size:72px;filter:drop-shadow(0 8px 7px rgba(56,92,83,.12))}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0 25px}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);font-weight:850}.stat-value{font-size:27px;font-weight:950;letter-spacing:-.04em;margin:8px 0 2px}.stat-icon{font-size:21px}.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:18px}.challenge{padding:21px;background:linear-gradient(135deg,#fff7df,#fff0e7);border:1px solid #f8e8c5;border-radius:23px}.challenge-row{display:flex;align-items:center;gap:14px}.challenge-art{font-size:52px}.oli-note{display:flex;gap:14px;align-items:center;padding:17px;background:#f1f0ff;border:1px solid #e5e0ff;border-radius:20px}.oli-face{font-size:46px}.oli-note p{font-size:12px;margin:4px 0 0}.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.skill-card{padding:17px}.skill-top{display:flex;align-items:center;gap:11px;margin-bottom:10px}.skill-emoji{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:22px}.skill-card p{font-size:11px;min-height:34px;margin:0 0 11px}.progress-track{height:8px;border-radius:99px;background:#edf1f4;overflow:hidden}.progress-fill{height:100%;border-radius:99px;background:var(--teal);transition:width .3s}.progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:850;margin-top:7px}.level-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:13px}.level-pills button{border:1px solid #dce9e5;background:#f7fcfa;color:#317d70;border-radius:10px;padding:7px 9px;font-size:10px;font-weight:850}.level-pills button:hover{background:var(--teal);color:#fff}
+.children-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.child-card{padding:18px;display:flex;align-items:center;gap:13px}.child-avatar{width:52px;height:52px;border-radius:17px;background:#fff0dc;display:grid;place-items:center;font-size:28px;flex-shrink:0}.child-info{flex:1;min-width:0}.child-info h3{margin:0 0 3px}.child-actions{display:flex;gap:7px;flex-wrap:wrap}.code-chip{font-family:ui-monospace,monospace;font-size:12px;font-weight:900;letter-spacing:.08em;color:#176f64;background:var(--mint);padding:7px 10px;border-radius:10px;display:inline-flex;align-items:center;gap:7px}.parent-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.skill-report{display:flex;align-items:center;gap:10px;margin:14px 0}.skill-report .name{width:140px;font-size:11px;font-weight:800}.skill-report .progress-track{flex:1}.skill-report .pct{width:36px;text-align:right;font-size:11px;font-weight:900}.history-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.history-item:last-child{border:0}.chart{height:150px;display:flex;align-items:end;gap:10px;padding:12px 5px 0}.bar-wrap{flex:1;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;gap:7px}.bar{width:100%;max-width:38px;margin:0 auto;background:linear-gradient(180deg,#7dd8c4,#20a58f);border-radius:8px 8px 3px 3px;min-height:5px}.bar-label{font-size:9px;color:var(--muted)}.empty{padding:25px;text-align:center;background:#f8fbfc;border:1px dashed #d9e4e9;border-radius:17px;color:var(--muted)}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.activity-tile{padding:19px;transition:.18s}.activity-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.big-emoji{font-size:34px;display:block;margin-bottom:12px}.activity-tile p{font-size:11px;min-height:36px;margin:0}.exercise-shell{max-width:790px;margin:0 auto}.exercise-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.step-dots{display:flex;gap:5px}.step-dot{width:28px;height:7px;background:#e9eef1;border-radius:99px}.step-dot.done{background:var(--teal)}.exercise-card{padding:clamp(22px,5vw,40px);text-align:center}.exercise-emoji{font-size:58px;margin:10px 0}.question{font-size:clamp(21px,3vw,28px);font-weight:950;letter-spacing:-.03em;line-height:1.35;margin:12px auto 17px;max-width:650px}.reading-content{font-size:var(--read-size);line-height:var(--read-leading);font-weight:800;letter-spacing:.01em;background:#f6fbff;border:1px solid #e4eff8;border-radius:17px;padding:18px;margin:17px auto;max-width:620px}.reading-chunks{font-size:calc(var(--read-size) - 1px);line-height:2.1;background:#fff8e8;border-radius:14px;padding:12px;margin:12px auto;max-width:620px;font-weight:850;letter-spacing:.04em}.reading-chunks span:nth-child(odd){color:#247d72}.reading-chunks span:nth-child(even){color:#8069c6}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;max-width:560px;margin:20px auto 0}.option{padding:16px 12px;border:2px solid #e8edf2;background:#fff;border-radius:16px;font-size:17px;font-weight:850;color:var(--ink);transition:.15s}.option:hover{border-color:#80d8c7;background:#f5fffb}.option.correct{border-color:#41ba91;background:#e9fbf3;color:#187d60}.option.wrong{border-color:#ff9b8a;background:#fff0ec;color:#c85a4c}.option:disabled{cursor:default}.text-answer{max-width:430px;margin:18px auto;display:flex;gap:8px}.text-answer input{text-align:center;font-size:20px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.token-bank,.built-answer{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px auto;max-width:560px}.token{border:2px solid #cfe9e1;background:#effbf7;color:#176f64;border-radius:14px;padding:13px 17px;font-size:18px;font-weight:950;min-width:49px}.token.selected{background:#d8f2ea;border-color:var(--teal)}.token:disabled{opacity:.3}.built-answer{min-height:53px;border:1px dashed #cddbd7;border-radius:15px;padding:8px}.feedback{margin:18px auto 0;max-width:570px;padding:14px 16px;border-radius:15px;text-align:left;font-size:12px;line-height:1.55}.feedback.good{background:#e9fbf3;color:#187d60}.feedback.try{background:#fff5e5;color:#95651b}.exercise-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:19px}.result-card{text-align:center;padding:35px}.result-emoji{font-size:72px}.result-number{font-size:54px;font-weight:950;color:var(--teal);letter-spacing:-.06em}.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.badge-card{text-align:center;padding:19px 12px}.badge-icon{width:62px;height:62px;border-radius:21px;display:grid;place-items:center;font-size:30px;margin:0 auto 11px;background:var(--yellow-soft)}.badge-card.locked{opacity:.42;filter:grayscale(1)}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.setting{padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px}.setting p{font-size:11px;margin:3px 0 0}.setting input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal)}.setting select{max-width:135px;border:1px solid var(--line);border-radius:10px;padding:8px}.footer-note{text-align:center;color:#9aa7b2;font-size:10px;margin:30px 0 0;line-height:1.5}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26364b;color:#fff;padding:12px 17px;border-radius:14px;box-shadow:var(--shadow);z-index:60;font-size:12px;font-weight:800;max-width:90vw}.hidden{display:none!important}.loading{min-height:45vh;display:grid;place-items:center;text-align:center}.spinner{width:37px;height:37px;border:4px solid #dcefe9;border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}@keyframes spin{to{transform:rotate(360deg)}}
+body.calm-mode .hero-art .float-bubble,body.calm-mode .hero-art .orbit{filter:saturate(.6)}body.calm-mode .card{box-shadow:none}body.calm-mode .feature-row{display:none}body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(max-width:900px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:12px 17px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:left}.menu-toggle{display:block}.user-chip{display:none}.hero{grid-template-columns:1fr}.hero-art{min-height:220px}.orbit{width:225px}.stats-grid{grid-template-columns:repeat(2,1fr)}.skill-grid{grid-template-columns:repeat(2,1fr)}.two-col,.parent-grid{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:21px 14px 50px}.topbar{height:68px;padding:0 14px}.navlinks{top:68px}.brand-mark{width:41px;height:41px}.hero{padding:24px 19px}.hero-art{min-height:185px}.orbit{width:190px}.feature-row,.portal-grid,.login-grid,.children-grid,.settings-grid{grid-template-columns:1fr}.portal-visual{height:100px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.dashboard-hero{padding:20px}.dashboard-hero h1{font-size:25px}.mascot-mini{font-size:53px}.skill-grid,.activity-grid{grid-template-columns:1fr 1fr}.skill-card{padding:14px}.activity-tile{padding:15px}.options{grid-template-columns:1fr 1fr}.option{font-size:15px;padding:14px 8px}.badge-grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:flex-start;flex-direction:column}.skill-report .name{width:112px}.child-card{align-items:flex-start;flex-wrap:wrap}.child-actions{width:100%}.child-actions .btn{flex:1}}
+@media print{.topbar,.no-print,.btn{display:none!important}body{background:#fff}main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}}
+</style>
+
+<style id="lectoai-visual-refresh">
+:root{
+ --ink:#182844;--muted:#687994;--teal:#19b99f;--teal-dark:#087d75;
+ --mint:#e4fbf4;--coral:#ff826f;--coral-soft:#fff0ed;--purple:#8876f4;
+ --purple-soft:#f1efff;--yellow:#ffc95f;--yellow-soft:#fff6df;--blue:#6b9df8;
+ --blue-soft:#edf3ff;--line:#e6eaf2;--shadow:0 18px 48px rgba(25,44,82,.10);
+ --radius:25px;
+}
+html{background:#f5f7ff}
+body{
+ background:
+  radial-gradient(ellipse at 8% 5%,rgba(101,220,190,.13),transparent 29rem),
+  radial-gradient(ellipse at 95% 15%,rgba(151,133,255,.12),transparent 30rem),
+  linear-gradient(180deg,#f8faff 0%,#f4f7fc 100%);
+ color:var(--ink);
+}
+body[data-portal="student"]{
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(74,222,183,.16),transparent 28rem),
+  radial-gradient(ellipse at 100% 18%,rgba(164,140,255,.14),transparent 30rem),
+  linear-gradient(180deg,#f8fffd 0%,#f4f7ff 100%);
+}
+body[data-portal="parent"]{
+ background:
+  radial-gradient(ellipse at 0% 0%,rgba(102,151,255,.12),transparent 28rem),
+  radial-gradient(ellipse at 100% 20%,rgba(255,157,134,.10),transparent 30rem),
+  linear-gradient(180deg,#f7f9ff 0%,#f3f6fc 100%);
+}
+.topbar{
+ height:78px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(220,228,241,.8);
+ box-shadow:0 6px 24px rgba(25,44,82,.045);
+ padding:0 clamp(18px,5vw,76px);
+}
+.brand-mark{
+ width:48px;height:48px;border-radius:17px;
+ background:linear-gradient(145deg,#8ff0d4,#20b99f 58%,#4b9de8);
+ color:#fff;box-shadow:0 9px 20px rgba(25,185,159,.24);
+}
+.brand-name{font-size:20px;letter-spacing:.1em;color:#127e78}
+.brand-tag{font-size:10px;letter-spacing:.025em;color:#8190a7}
+.navlinks{gap:7px}
+.navlinks button{color:#65748d;border-radius:13px;padding:10px 13px;font-size:12px;transition:.18s}
+.navlinks button.active,.navlinks button:hover{background:#e7faf4;color:#087d75}
+.user-chip{background:#f1f5fa;border:1px solid #e5ebf3;color:#30425f;padding:6px 12px}
+.user-dot{background:linear-gradient(145deg,#fff0bf,#ffce76)}
+.menu-toggle{background:#e7faf4;color:#087d75}
+body[data-portal="parent"] .topbar{
+ background:rgba(20,35,67,.96);border-bottom:1px solid rgba(255,255,255,.08);
+ box-shadow:0 8px 26px rgba(17,30,58,.16);
+}
+body[data-portal="parent"] .brand-name{color:#fff}
+body[data-portal="parent"] .brand-tag{color:#aebbd1}
+body[data-portal="parent"] .navlinks button{color:#c4cde0}
+body[data-portal="parent"] .navlinks button.active,
+body[data-portal="parent"] .navlinks button:hover{background:rgba(116,232,206,.16);color:#8ef0d6}
+body[data-portal="parent"] .user-chip{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14);color:#fff}
+body[data-portal="parent"] .user-dot{background:#ffd28b}
+body[data-portal="parent"] .menu-toggle{background:rgba(255,255,255,.12);color:#fff}
+main{max-width:1280px;padding:34px 25px 78px}
+h1{font-weight:900;letter-spacing:-.055em}
+h2{font-weight:880;letter-spacing:-.04em}
+h3{font-weight:850;letter-spacing:-.02em}
+p{color:#6c7a92}
+.eyebrow{font-size:10px;letter-spacing:.13em;padding:9px 13px;background:#e4fbf4;color:#087d75;border:1px solid rgba(25,185,159,.12)}
+.btn{border-radius:14px;padding:13px 18px;font-weight:850;letter-spacing:-.01em;box-shadow:0 5px 12px rgba(24,40,68,.04)}
+.btn-primary{background:linear-gradient(135deg,#20c5a7,#0f9c94);color:#fff;box-shadow:0 10px 22px rgba(25,185,159,.22)}
+.btn-primary:hover{box-shadow:0 14px 26px rgba(25,185,159,.28)}
+.btn-dark{background:linear-gradient(135deg,#263d6b,#172a4c);color:#fff;box-shadow:0 10px 22px rgba(24,40,68,.18)}
+.btn-soft{background:linear-gradient(135deg,#e4fbf4,#e7f2ff);color:#087d75;border:1px solid rgba(25,185,159,.12)}
+.btn-coral{background:linear-gradient(135deg,#ff9a7e,#fa6f75);color:#fff}
+.btn-white{background:rgba(255,255,255,.94);color:#273956;border:1px solid #e6ebf3}
+.card{background:rgba(255,255,255,.94);border:1px solid rgba(226,232,242,.95);border-radius:25px;box-shadow:0 10px 28px rgba(31,48,82,.055)}
+.card-pad{padding:24px}
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ grid-template-columns:1.08fr .92fr;gap:20px;
+ min-height:440px;padding:clamp(30px,5.2vw,62px);
+ border-radius:34px;
+ background:linear-gradient(116deg,#14264a 0%,#1b3e67 48%,#087e7c 100%);
+ box-shadow:0 26px 62px rgba(22,49,83,.22);
+}
+.hero:before{
+ content:"";position:absolute;z-index:-1;width:560px;height:560px;right:-120px;top:-245px;border-radius:50%;
+ background:radial-gradient(circle,rgba(125,245,215,.27) 0%,rgba(125,245,215,.10) 42%,transparent 70%);
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;width:440px;height:440px;left:38%;bottom:-340px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.15);box-shadow:0 0 0 34px rgba(255,255,255,.025),0 0 0 68px rgba(255,255,255,.025),0 0 0 102px rgba(255,255,255,.02);
+}
+.hero-copy{position:relative;z-index:2;max-width:630px}
+.hero .eyebrow{background:rgba(153,255,222,.13);border-color:rgba(153,255,222,.20);color:#a5f5dc}
+.hero h1{color:#fff;font-size:clamp(38px,5vw,58px);line-height:1.04;max-width:650px}
+.hero h1 span{
+ background:linear-gradient(90deg,#7df0cf,#a5d5ff 58%,#ffc7a7);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy p{color:#d1deed;font-size:15px;line-height:1.75;max-width:550px}
+.hero-copy .small{color:#b4c8dc}
+.hero .btn-primary{background:linear-gradient(135deg,#7af0d0,#27c4a6);color:#103c4a}
+.hero .btn-white{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.24);color:#fff;backdrop-filter:blur(10px)}
+.hero-art{min-height:320px}
+.orbit{
+ position:relative;width:min(100%,360px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 42% 35%,#f4fffc 0%,#b9f6e5 33%,#76d9d0 62%,#519fc5 100%);
+ border:1px solid rgba(255,255,255,.38);
+ box-shadow:0 25px 60px rgba(4,22,55,.22),inset 0 0 50px rgba(255,255,255,.42);
+}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:-17px;border:1px solid rgba(255,255,255,.22);border-radius:50%;transform:rotate(-22deg) scaleY(.36)}
+.orbit:after{inset:-31px;transform:rotate(24deg) scaleY(.26);border-color:rgba(255,255,255,.13)}
+.orbit-ring{position:absolute;inset:11%;border-radius:50%;border:1px dashed rgba(255,255,255,.55)}
+.owl-illustration{position:relative;z-index:2;width:88%;height:88%;filter:drop-shadow(0 20px 18px rgba(17,51,74,.19));animation:oli-float 5s ease-in-out infinite}
+@keyframes oli-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.float-bubble{z-index:3;background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:17px;padding:12px 15px;box-shadow:0 15px 32px rgba(9,27,59,.2);color:#243a5c;font-size:12px}
+.bubble-one{top:9%;left:-2%}.bubble-two{bottom:9%;right:-3%}
+.hero-microstats{display:flex;align-items:center;gap:17px;margin-top:24px;max-width:510px}
+.hero-microstats div{display:flex;align-items:center;gap:8px}
+.hero-microstats strong{font-size:24px;line-height:1;color:#8ef0d6;font-weight:950}
+.hero-microstats span{font-size:10px;line-height:1.3;color:#d5e6ef;max-width:80px}
+.hero-microstats i{height:27px;width:1px;background:rgba(255,255,255,.22)}
+.feature-row{gap:16px;margin-top:22px}
+.feature{padding:21px;border-radius:21px;box-shadow:0 12px 28px rgba(27,45,80,.055);transition:.22s;position:relative;overflow:hidden}
+.feature:after{content:"";position:absolute;right:-27px;bottom:-38px;width:100px;height:100px;border-radius:50%;background:rgba(120,211,193,.08)}
+.feature:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(27,45,80,.09)}
+.feature-icon{width:48px;height:48px;border-radius:16px;font-size:24px}
+.feature h3{font-size:15px}
+.feature p{font-size:12px;color:#73819a}
+.value-strip{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:19px 0 6px;
+ background:linear-gradient(110deg,#192c50,#243d68);padding:17px 21px;border-radius:20px;
+ box-shadow:0 12px 28px rgba(24,40,68,.13)
+}
+.value-strip>div{display:flex;align-items:center;gap:11px;min-width:0}
+.value-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.11);font-size:19px;flex-shrink:0}
+.value-strip strong{display:block;color:#fff;font-size:11px;margin-bottom:3px}
+.value-strip small{display:block;color:#bdcce0;font-size:9px;line-height:1.4}
+.section-head{margin:34px 0 17px}
+.section-head h2{font-size:27px}
+.section-head p{color:#7a879d}
+.portal-grid{gap:18px;margin-top:20px}
+.portal-card{
+ position:relative;overflow:hidden;padding:22px 23px 25px;border-radius:26px;
+ box-shadow:0 15px 35px rgba(28,47,83,.07);border:1px solid rgba(226,232,242,.9);
+}
+.portal-card:after{content:"";position:absolute;width:190px;height:190px;right:-70px;top:-82px;border-radius:50%;background:rgba(255,255,255,.38);pointer-events:none}
+.portal-card:nth-child(1){background:linear-gradient(145deg,#effff9 0%,#e5f8f4 48%,#e8f0ff 100%)}
+.portal-card:nth-child(2){background:linear-gradient(145deg,#f0f1ff 0%,#e9edff 50%,#fff0e8 100%)}
+.portal-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(28,47,83,.12);border-color:#b9d9ed}
+.portal-visual{height:155px;border-radius:21px;margin-bottom:18px;position:relative;overflow:hidden;font-size:82px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.portal-card:nth-child(1) .portal-visual{background:radial-gradient(circle at 50% 38%,#d6fff1,#83dfce 65%,#55bdb8)!important}
+.portal-card:nth-child(2) .portal-visual{background:radial-gradient(circle at 50% 38%,#f5eaff,#bfc8ff 65%,#8295e8)!important}
+.portal-card h2{font-size:23px;color:#1b3153}
+.portal-card p{color:#64748c;max-width:480px}
+.portal-card .eyebrow{position:relative;z-index:1}
+.portal-card .btn{position:relative;z-index:1}
+.auth-card{position:relative;overflow:hidden;border-radius:29px;box-shadow:0 24px 60px rgba(28,47,83,.10);border:1px solid #e4eaf3;background:linear-gradient(155deg,#fff 0%,#fbfcff 70%,#f0f8ff 100%)}
+.auth-card:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#1fc6a8,#7d8df4,#ff967f)}
+.auth-card h1{color:#1b3153}
+.auth-card .btn-dark{background:linear-gradient(135deg,#263d6b,#172a4c)}
+.field input,.field select{border:1px solid #dce5f0;background:#fbfcff;border-radius:14px;padding:14px 15px}
+.field input:focus,.field select:focus{border-color:#64cdb8;box-shadow:0 0 0 4px rgba(32,185,159,.12)}
+.auth-note{background:linear-gradient(110deg,#f0f7ff,#f2f0ff);border:1px solid #e5eaf6;border-radius:15px;color:#63738e}
+.dashboard-hero{
+ position:relative;overflow:hidden;padding:28px 31px;border-radius:28px;
+ background:linear-gradient(110deg,#167f81 0%,#1a9f9b 48%,#6b79d8 100%);
+ box-shadow:0 18px 38px rgba(31,113,132,.18);
+}
+.dashboard-hero:after{content:"";position:absolute;width:260px;height:260px;right:6%;top:-155px;border-radius:50%;border:1px solid rgba(255,255,255,.23);box-shadow:0 0 0 24px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.035)}
+.dashboard-hero h1{color:#fff;font-size:32px}
+.dashboard-hero p{color:rgba(255,255,255,.83)}
+.dashboard-hero .eyebrow{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.16);color:#c4fff0}
+.dashboard-hero .mascot-mini{position:relative;z-index:1;filter:drop-shadow(0 9px 9px rgba(0,0,0,.15))}
+body[data-portal="parent"] .dashboard-hero{
+ background:linear-gradient(112deg,#172a4d 0%,#263f70 52%,#5369b9 100%);
+ box-shadow:0 20px 42px rgba(29,47,87,.18)
+}
+body[data-portal="parent"] .dashboard-hero .eyebrow{color:#c9d9ff}
+.stats-grid{gap:14px}
+.stat{position:relative;overflow:hidden;padding:18px 19px;border-radius:20px;box-shadow:0 10px 25px rgba(31,48,82,.05)}
+.stat:after{content:"";position:absolute;right:-19px;bottom:-24px;width:78px;height:78px;border-radius:50%;background:rgba(116,153,240,.08)}
+.stat:nth-child(1){background:linear-gradient(145deg,#fff,#f1fff9)}
+.stat:nth-child(2){background:linear-gradient(145deg,#fff,#fff8e8)}
+.stat:nth-child(3){background:linear-gradient(145deg,#fff,#f3f1ff)}
+.stat:nth-child(4){background:linear-gradient(145deg,#fff,#eef5ff)}
+.stat-value{color:#1e365d;font-size:29px}
+.stat-top{letter-spacing:.01em}
+.challenge{background:linear-gradient(125deg,#fff2d7,#fff1e8 60%,#fff9f2);border:1px solid #f4e3c3;box-shadow:0 12px 26px rgba(199,140,63,.07)}
+.oli-note{background:linear-gradient(125deg,#f1efff,#edf5ff);border:1px solid #e2e4ff;border-radius:22px;box-shadow:0 10px 24px rgba(95,92,170,.07)}
+.skill-grid{gap:15px}
+.skill-card{border-radius:21px;box-shadow:0 10px 25px rgba(31,48,82,.045);transition:.2s;position:relative;overflow:hidden}
+.skill-card:after{content:"";position:absolute;right:-26px;top:-30px;width:95px;height:95px;border-radius:50%;background:rgba(121,211,193,.07);pointer-events:none}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(31,48,82,.09)}
+.skill-emoji{width:47px;height:47px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+.skill-card .btn{position:relative;z-index:1}
+.progress-track{height:9px;background:#e9eef5}
+.progress-fill{background:linear-gradient(90deg,#20c5a7,#4b9fe8)}
+.activity-grid{gap:16px}
+.activity-tile{border-radius:23px;padding:21px;position:relative;overflow:hidden;box-shadow:0 10px 25px rgba(31,48,82,.045);transition:.2s}
+.activity-tile:nth-child(6n+1){background:linear-gradient(145deg,#fff,#edfff8)}
+.activity-tile:nth-child(6n+2){background:linear-gradient(145deg,#fff,#eff5ff)}
+.activity-tile:nth-child(6n+3){background:linear-gradient(145deg,#fff,#f5f0ff)}
+.activity-tile:nth-child(6n+4){background:linear-gradient(145deg,#fff,#fff7e7)}
+.activity-tile:nth-child(6n+5){background:linear-gradient(145deg,#fff,#fff0ed)}
+.activity-tile:nth-child(6n){background:linear-gradient(145deg,#fff,#eff7ff)}
+.activity-tile:hover{transform:translateY(-5px);box-shadow:0 18px 35px rgba(31,48,82,.10);border-color:#cbd9ed}
+.big-emoji{width:59px;height:59px;border-radius:19px;display:grid;place-items:center;background:rgba(255,255,255,.82);box-shadow:0 8px 18px rgba(40,62,100,.08);font-size:31px}
+.level-pills button{background:#fff;border-color:#e2e9f1;box-shadow:0 2px 6px rgba(20,40,70,.04);padding:8px 10px}
+.level-pills button:hover{background:linear-gradient(135deg,#20c5a7,#0f9c94);border-color:transparent}
+.exercise-card{border-radius:28px;background:linear-gradient(155deg,#fff 0%,#f6f7ff 100%);box-shadow:0 20px 48px rgba(31,48,82,.08)}
+.exercise-emoji{width:90px;height:90px;border-radius:28px;margin:13px auto;background:linear-gradient(145deg,#e2fff5,#e8eeff);display:grid;place-items:center}
+.question{color:#1e3456}
+.option{border:2px solid #e6ebf3;background:linear-gradient(145deg,#fff,#fbfcff);border-radius:18px;box-shadow:0 5px 14px rgba(31,48,82,.035)}
+.option:hover{border-color:#69cdb8;background:#f2fffa;transform:translateY(-2px)}
+.option.correct{background:linear-gradient(135deg,#e6fbf1,#d9f7e9);border-color:#54c79d}
+.option.wrong{background:linear-gradient(135deg,#fff0eb,#fff6f1);border-color:#ff9c87}
+.token{background:linear-gradient(145deg,#f0fffa,#e9f4ff);border-color:#bfe8dc;box-shadow:0 6px 14px rgba(30,135,125,.07)}
+.token.selected{background:#d7f6eb}
+.feedback{border-radius:17px;font-size:13px}
+.result-card{border-radius:29px;background:linear-gradient(150deg,#fff,#f2f5ff);box-shadow:0 22px 52px rgba(31,48,82,.09)}
+.result-number{background:linear-gradient(90deg,#15ae99,#7188e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge-card{border-radius:21px;background:linear-gradient(145deg,#fff,#fff9e9);box-shadow:0 10px 24px rgba(31,48,82,.05)}
+.badge-icon{background:linear-gradient(145deg,#fff0bf,#ffda82);box-shadow:0 8px 16px rgba(223,169,68,.13)}
+.child-card{border-radius:21px;background:linear-gradient(120deg,#fff,#f5f8ff)}
+.child-avatar{background:linear-gradient(145deg,#ffedcf,#ffcf9e);box-shadow:0 7px 14px rgba(218,157,89,.12)}
+.code-chip{background:linear-gradient(110deg,#e4fbf4,#e8f1ff);border:1px solid #d7eee8}
+.parent-grid .card{box-shadow:0 12px 28px rgba(31,48,82,.055)}
+.chart .bar{background:linear-gradient(180deg,#8b9cff,#22bda5);box-shadow:0 5px 12px rgba(53,130,174,.14)}
+.value-strip + .section-head{margin-top:34px}
+.footer-note{color:#8794aa}
+.toast{background:linear-gradient(110deg,#172b4e,#24436e);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 35px rgba(18,34,65,.25)}
+body.calm-mode .hero,body.calm-mode .dashboard-hero{filter:saturate(.55)}
+body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(max-width:900px){
+ .hero{min-height:0;grid-template-columns:1fr;padding:34px}
+ .hero-art{min-height:260px}
+ .owl-illustration{width:86%;height:86%}
+ .value-strip{grid-template-columns:1fr;gap:13px}
+ .value-strip>div{padding:2px 0}
+ body[data-portal="parent"] .navlinks{background:#172a4d;border-color:rgba(255,255,255,.12)}
+ body[data-portal="parent"] .navlinks button{color:#d6e0f2}
+ body[data-portal="parent"] .navlinks button.active{background:rgba(116,232,206,.16);color:#8ef0d6}
+}
+@media(max-width:600px){
+ main{padding:22px 14px 54px}
+ .topbar{height:70px;padding:0 14px}
+ .navlinks{top:70px}
+ .brand-mark{width:43px;height:43px}
+ .hero{padding:27px 21px;border-radius:26px}
+ .hero h1{font-size:38px}
+ .hero-art{min-height:205px}
+ .orbit{width:205px}
+ .float-bubble{font-size:10px;padding:9px 11px}
+ .bubble-one{left:-3%}.bubble-two{right:-3%}
+ .hero-microstats{gap:10px;justify-content:space-between}
+ .hero-microstats strong{font-size:20px}
+ .hero-microstats span{font-size:9px}
+ .feature-row{grid-template-columns:1fr}
+ .feature{padding:17px}
+ .portal-grid{grid-template-columns:1fr}
+ .portal-card{padding:17px}
+ .portal-visual{height:125px}
+ .dashboard-hero{padding:22px 19px;border-radius:23px}
+ .dashboard-hero h1{font-size:26px}
+ .mascot-mini{font-size:55px}
+ .stats-grid{gap:9px}
+ .stat{padding:14px;border-radius:17px}
+ .stat-value{font-size:24px}
+ .skill-grid,.activity-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .skill-card,.activity-tile{padding:14px;border-radius:18px}
+ .skill-emoji{width:40px;height:40px;font-size:19px}
+ .activity-tile .big-emoji{width:48px;height:48px;font-size:26px}
+ .level-pills{gap:4px}
+ .level-pills button{font-size:9px;padding:7px}
+ .options{grid-template-columns:1fr 1fr}
+ .option{font-size:14px;padding:13px 8px}
+ .auth-card{padding:23px 19px}
+ .value-strip{padding:16px;border-radius:17px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{
+ body{background:#fff!important}
+ .hero,.dashboard-hero{box-shadow:none!important}
+}
+</style>
+
+
+<style id="lectoai-adventure-3">
+:root{--navy:#142b4f;--teal:#16b99e;--mint:#b8f4df;--lav:#e9e5ff;--gold:#ffd05f;--coral:#ff8a78}
+body{background:#f2f6ff}
+.topbar{height:68px;padding:0 clamp(16px,4vw,62px);background:rgba(255,255,255,.94);box-shadow:0 5px 22px rgba(18,43,79,.06)}
+.brand-mark{background:linear-gradient(145deg,#72e6c8,#13b79d 65%,#4c9bea);box-shadow:0 8px 20px rgba(22,185,158,.22)}
+.brand-name{font-size:20px;letter-spacing:.09em}
+.navlinks button{font-size:12px;padding:10px 15px}
+main{max-width:1320px;padding:25px 23px 65px}
+body[data-view="welcome"] main{max-width:1560px;padding:10px 18px 12px}
+body[data-view="welcome"] .topbar{height:68px}
+body[data-view="welcome"] .topbar .brand-tag{font-size:10px}
+.landing-page{height:calc(100dvh - 90px);min-height:610px;max-height:900px}
+.landing-scene{height:100%;position:relative;overflow:hidden;isolation:isolate;border-radius:30px;padding:clamp(18px,2.3vh,28px) clamp(20px,3.2vw,48px) 11px;background:
+ radial-gradient(ellipse at 76% 23%,rgba(65,227,194,.45),transparent 34%),
+ radial-gradient(ellipse at 8% 95%,rgba(96,137,255,.35),transparent 35%),
+ linear-gradient(116deg,#10264b 0%,#17416a 48%,#087f7d 100%);
+ box-shadow:0 24px 60px rgba(21,46,82,.2)}
+.landing-scene:before{content:"";position:absolute;z-index:-1;inset:0;background:
+ radial-gradient(circle at 12% 14%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+ radial-gradient(circle at 55% 22%,rgba(255,255,255,.2) 0 2px,transparent 3px),
+ radial-gradient(circle at 88% 55%,rgba(255,255,255,.16) 0 2px,transparent 3px),
+ radial-gradient(ellipse at 50% 120%,rgba(100,224,205,.22),transparent 35%)}
+.landing-decor{position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.decor-a{width:550px;height:550px;right:8%;bottom:-440px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.025),0 0 0 88px rgba(255,255,255,.02)}
+.decor-b{width:260px;height:260px;left:-170px;top:8%;box-shadow:0 0 0 24px rgba(255,255,255,.025)}
+.landing-main{height:54%;min-height:300px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:18px;position:relative}
+.landing-copy{position:relative;z-index:2;max-width:680px}
+.landing-kicker{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(100,245,208,.12);border:1px solid rgba(137,255,224,.25);color:#a8f5df;font-size:10px;font-weight:950;letter-spacing:.12em}
+.landing-kicker span{color:#ffd05f;font-size:17px}
+.landing-copy h1{font-size:clamp(35px,4.1vw,59px);line-height:1.02;letter-spacing:-.055em;color:#fff;margin:17px 0 13px;max-width:700px}
+.landing-copy h1 span{background:linear-gradient(90deg,#7bf0ce,#a4d7ff 55%,#ffd0a5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.landing-copy>p{font-size:clamp(12px,1.15vw,15px);line-height:1.65;color:#d8e9f6;max-width:610px;margin:0}
+.landing-benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.landing-benefits span{padding:8px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.09);color:#eef9ff;font-size:10px;font-weight:800;backdrop-filter:blur(8px)}
+.landing-stats{display:flex;align-items:center;gap:16px;margin-top:19px}
+.landing-stats div{display:flex;align-items:center;gap:7px}
+.landing-stats strong{font-size:24px;color:#8df0d3;line-height:1;font-weight:950}
+.landing-stats span{font-size:9px;line-height:1.3;color:#d8e8f3;max-width:76px}
+.landing-stats i{height:25px;width:1px;background:rgba(255,255,255,.24)}
+.landing-character{height:100%;min-height:290px;display:flex;align-items:center;justify-content:center;position:relative}
+.landing-orbit{position:relative;width:min(33vw,340px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 42% 35%,#f6fffc 0%,#b8f4e5 36%,#75d6cf 68%,#479bc1 100%);box-shadow:0 24px 55px rgba(2,21,50,.28),inset 0 0 50px rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.5)}
+.landing-orbit:before,.landing-orbit:after{content:"";position:absolute;inset:-17px;border:1px solid rgba(255,255,255,.23);border-radius:50%;transform:rotate(-20deg) scaleY(.38)}
+.landing-orbit:after{inset:-31px;transform:rotate(22deg) scaleY(.29);border-color:rgba(255,255,255,.14)}
+.landing-orbit-ring{position:absolute;inset:10%;border:1px dashed rgba(255,255,255,.5);border-radius:50%}
+.landing-owl{width:88%;height:88%;position:relative;z-index:2;filter:drop-shadow(0 18px 16px rgba(13,52,74,.23));animation:landing-bob 4.4s ease-in-out infinite;transform-origin:50% 70%}
+@keyframes landing-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.landing-speech{position:absolute;z-index:4;top:9%;left:0;background:#fff;color:#19385d;border-radius:18px 18px 18px 5px;padding:12px 16px;font-size:14px;font-weight:950;box-shadow:0 13px 26px rgba(4,20,45,.2);transform:rotate(-4deg);animation:speech-float 4s ease-in-out infinite}
+.landing-speech small{font-size:10px;color:#71809a}
+@keyframes speech-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(-2deg)}}
+.landing-level{position:absolute;right:-1%;bottom:11%;z-index:4;display:flex;align-items:center;gap:10px;background:#fff;border-radius:17px;padding:11px 15px;box-shadow:0 14px 28px rgba(4,20,45,.2);color:#1b365a}
+.landing-level>span{font-size:27px}
+.landing-level strong,.landing-level small{display:block}.landing-level strong{font-size:11px}.landing-level small{font-size:9px;color:#8190a6;margin-top:3px}
+.landing-spark{position:absolute;color:#ffcf60;text-shadow:0 0 14px rgba(255,218,112,.4);animation:sparkle 2.4s ease-in-out infinite}
+.spark-one{top:18%;right:14%;font-size:27px}.spark-two{left:12%;bottom:19%;font-size:22px;animation-delay:.7s}.spark-three{right:13%;top:63%;font-size:29px;animation-delay:1.2s}
+@keyframes sparkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+.landing-access{height:39%;min-height:205px;display:grid;grid-template-columns:1.08fr .92fr;gap:14px;position:relative;z-index:5}
+.access-card{min-width:0;text-align:left;border:1px solid rgba(255,255,255,.78);border-radius:23px;padding:15px 17px 13px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s}
+.access-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(3,20,49,.24);border-color:#fff}
+.access-card:focus-visible{outline:4px solid #ffcf60;outline-offset:3px}
+.access-kids{background:linear-gradient(125deg,rgba(238,255,248,.98),rgba(205,249,236,.97) 58%,rgba(223,237,255,.98));color:#1a3456}
+.access-family{background:linear-gradient(125deg,rgba(248,246,255,.98),rgba(230,231,255,.97) 58%,rgba(255,239,230,.98));color:#1a3456}
+.access-head{display:flex;align-items:center;gap:12px;min-width:0}
+.access-avatar{width:53px;height:53px;border-radius:17px;display:grid;place-items:center;font-size:30px;flex-shrink:0;box-shadow:0 7px 16px rgba(33,58,91,.1)}
+.owl-avatar{background:linear-gradient(145deg,#d5fff0,#79dfca)}
+.family-avatar{background:linear-gradient(145deg,#eee9ff,#c9ceff)}
+.access-title{min-width:0;flex:1}
+.access-label{display:inline-block;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:950;letter-spacing:.1em;background:#c7f8e9;color:#087d75}
+.access-family .access-label{background:#e2ddff;color:#6652c6}
+.access-title h2{font-size:clamp(17px,1.7vw,22px);margin:5px 0 3px;color:#1b3153}
+.access-title p{font-size:10px;line-height:1.4;margin:0;color:#65748e}
+.access-arrow{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0c9c8a;font-size:19px;box-shadow:0 5px 12px rgba(25,60,80,.09);flex-shrink:0}
+.access-family .access-arrow{color:#6e5bd1}
+.mini-world{margin:10px 0 7px;padding:9px 11px 7px;border-radius:16px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85)}
+.mini-world-title{font-size:10px;font-weight:950;text-align:center;color:#1d3b5f;margin-bottom:6px}
+.mini-activities{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mini-activities span{display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border-radius:11px;background:rgba(255,255,255,.78);box-shadow:0 3px 8px rgba(31,58,90,.05)}
+.mini-activities b{font-size:17px;color:#6a69d9}.mini-activities span:nth-child(2) b{color:#9b70df}.mini-activities span:nth-child(3) b{color:#149e8b}.mini-activities span:nth-child(4) b{color:#d99424}
+.mini-activities small{font-size:8px;font-weight:900;color:#526580}
+.mini-path{display:flex;align-items:center;justify-content:center;gap:0;margin-top:7px}
+.mini-path i{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:950;background:#27bd98;color:white;box-shadow:0 3px 7px rgba(39,189,152,.18)}
+.mini-path i.current{width:25px;height:25px;background:#ffbf46;color:#fff;box-shadow:0 0 0 4px rgba(255,191,70,.2);animation:node-pulse 1.8s infinite}
+.mini-path i.locked{background:#d8dfeb;color:#77869d;font-size:9px;box-shadow:none}
+.mini-path em{height:4px;width:12%;background:linear-gradient(90deg,#25bc99,#9ddfce);border-radius:5px}
+.family-preview{margin:10px 0 7px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85)}
+.family-preview-top{display:flex;align-items:center;gap:9px}
+.family-child{width:31px;height:31px;border-radius:11px;background:#ffe7e2;display:grid;place-items:center;font-size:19px}
+.family-preview-top strong,.family-preview-top small{display:block}.family-preview-top strong{font-size:10px;color:#263b5c}.family-preview-top small{font-size:8px;color:#8290a6;margin-top:2px}
+.family-lock{margin-left:auto;font-size:8px;font-weight:900;color:#6b5dc0;background:#f0edff;padding:6px 8px;border-radius:999px}
+.family-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.family-metrics div{background:rgba(255,255,255,.75);border-radius:11px;padding:7px;text-align:center}
+.family-metrics b{display:block;font-size:17px}.family-metrics strong,.family-metrics small{display:block}.family-metrics strong{font-size:8px;color:#334a6d}.family-metrics small{font-size:8px;color:#8a96a9;margin-top:2px}
+.access-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;border-top:1px solid rgba(75,103,135,.12)}
+.access-bottom>span{font-size:9px;color:#687a91;font-weight:800}
+.access-bottom>strong{font-size:10px;color:#fff;background:linear-gradient(110deg,#19b99f,#07978d);border-radius:999px;padding:9px 12px;white-space:nowrap;box-shadow:0 5px 12px rgba(18,160,140,.18)}
+.access-family .access-bottom>strong{background:linear-gradient(110deg,#8a72e9,#5c59cb);box-shadow:0 5px 12px rgba(92,89,203,.18)}
+.access-bottom>strong b{font-size:14px;margin-left:4px}
+.landing-footnote{text-align:center;color:rgba(232,244,255,.78);font-size:9px;padding-top:7px}
+body[data-view="welcome"] .footer-note{color:rgba(232,244,255,.8)}
+/* A game-like learning world for children */
+.game-home{max-width:1320px;margin:0 auto}
+.game-banner{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 250px;align-items:center;min-height:205px;padding:23px 30px;border-radius:29px;background:radial-gradient(circle at 83% 20%,rgba(112,241,210,.5),transparent 28%),linear-gradient(112deg,#14305a 0%,#176c78 62%,#159c8b 100%);box-shadow:0 17px 38px rgba(21,65,91,.18)}
+.game-banner:after{content:"";position:absolute;right:9%;bottom:-200px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025)}
+.game-banner-copy{position:relative;z-index:2}
+.game-kicker{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.19);border-radius:999px;padding:7px 11px;color:#c7fff0;font-size:9px;font-weight:950;letter-spacing:.12em}
+.game-banner h1{color:#fff;font-size:clamp(28px,3vw,39px);margin:11px 0 6px}
+.game-banner h1 .wave-hand{display:inline-block;transform-origin:70% 80%;animation:wave-hand 2.6s ease-in-out infinite}
+@keyframes wave-hand{0%,70%,100%{transform:rotate(0)}76%,84%{transform:rotate(18deg)}80%,88%{transform:rotate(-9deg)}}
+.game-banner p{color:#d6e9f1;margin:0;font-size:12px}
+.game-quick-stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.game-quick-stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 10px;color:#f4fffc;font-size:10px}
+.game-quick-stats b{color:#9bf1d8}
+.game-banner-character{height:160px;position:relative;display:grid;place-items:center}
+.game-owl{font-size:112px;filter:drop-shadow(0 14px 13px rgba(0,0,0,.2));animation:landing-bob 4s ease-in-out infinite}
+.game-speech{position:absolute;top:0;left:-10px;background:#fff;color:#1b3a5d;padding:9px 12px;border-radius:14px 14px 14px 4px;font-size:10px;font-weight:950;box-shadow:0 8px 18px rgba(0,0,0,.14);transform:rotate(-4deg);z-index:2}
+.game-star{position:absolute;color:#ffd15c;animation:sparkle 2s ease-in-out infinite}.star-a{top:12px;right:24px;font-size:26px}.star-b{bottom:8px;left:34px;font-size:20px;animation-delay:.8s}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px;margin-top:17px;align-items:start}
+.journey-board{background:rgba(255,255,255,.96);border:1px solid #e5ebf4;border-radius:25px;padding:20px;box-shadow:0 11px 28px rgba(31,48,82,.055)}
+.journey-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.journey-heading h2{font-size:21px;color:#1c3457;margin:8px 0 3px}
+.journey-heading p{font-size:11px;margin:0;color:#8290a5}
+.journey-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.journey-node{position:relative;min-width:0;min-height:158px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid transparent;border-radius:19px;padding:12px;background:#eafaf4;color:#1d3558;box-shadow:0 6px 15px rgba(35,63,96,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.journey-node:after{content:"";position:absolute;width:90px;height:90px;right:-35px;top:-35px;border-radius:50%;background:rgba(255,255,255,.48)}
+.journey-node:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 13px 24px rgba(35,63,96,.12);border-color:rgba(24,165,144,.3)}
+.journey-node:active{transform:scale(.98)}
+.journey-node.tone-mint{background:linear-gradient(145deg,#e9fff6,#c9f4e5)}
+.journey-node.tone-purple{background:linear-gradient(145deg,#f2edff,#e2dcff)}
+.journey-node.tone-yellow{background:linear-gradient(145deg,#fff8e4,#ffedbd)}
+.journey-node.tone-coral{background:linear-gradient(145deg,#fff0eb,#ffdcd2)}
+.journey-node.tone-blue{background:linear-gradient(145deg,#edf5ff,#d8e8ff)}
+.journey-node.tone-pink{background:linear-gradient(145deg,#fff0f6,#ffdeeb)}
+.journey-node.tone-green{background:linear-gradient(145deg,#effbe9,#d9f2ce)}
+.node-number{position:absolute;right:11px;top:9px;color:rgba(38,61,91,.4);font-size:9px;font-weight:950;z-index:1}
+.node-emoji{width:39px;height:39px;border-radius:13px;background:rgba(255,255,255,.76);display:grid;place-items:center;font-size:22px;box-shadow:0 4px 10px rgba(35,63,96,.07);margin-bottom:8px;z-index:1}
+.journey-node strong{font-size:12px;color:#203758;z-index:1;line-height:1.25}
+.journey-node small{font-size:9px;color:#64758e;margin-top:4px;z-index:1}
+.node-progress{height:5px;width:100%;border-radius:9px;background:rgba(255,255,255,.8);margin-top:auto;margin-bottom:8px;overflow:hidden;z-index:1}
+.node-progress i{display:block;height:100%;background:linear-gradient(90deg,#20bd9c,#64b9ed);border-radius:9px}
+.node-cta{font-size:9px;font-weight:950;color:#087f73;z-index:1}
+.node-cta b{font-size:12px;margin-left:3px}
+.node-recommend{position:absolute;left:8px;top:7px;background:#fff;color:#a36b16;border-radius:999px;padding:4px 6px;font-size:7px;font-weight:950;z-index:3;box-shadow:0 3px 8px rgba(80,60,20,.08)}
+.journey-node.recommended{border:2px solid #f5bf4f;box-shadow:0 0 0 4px rgba(255,204,92,.15),0 9px 18px rgba(35,63,96,.07);animation:recommended-pulse 2.7s ease-in-out infinite}
+@keyframes recommended-pulse{0%,100%{box-shadow:0 0 0 3px rgba(255,204,92,.12),0 8px 16px rgba(35,63,96,.07)}50%{box-shadow:0 0 0 6px rgba(255,204,92,.2),0 12px 22px rgba(35,63,96,.1)}}
+.journey-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:13px;color:#71819a;font-size:9px;font-weight:750}
+.game-sidebar{display:grid;gap:12px}
+.oli-quest{padding:17px;border-radius:22px;background:linear-gradient(145deg,#fff5d9,#ffe8cf);border:1px solid #f4dfae;box-shadow:0 9px 22px rgba(171,125,53,.08)}
+.quest-top{display:flex;justify-content:space-between;align-items:center;color:#9a6c20;font-size:9px;font-weight:950;letter-spacing:.1em}
+.quest-icon{font-size:29px}
+.oli-quest h3{font-size:16px;color:#2c3c57;margin:7px 0 5px}
+.oli-quest p{font-size:10px;line-height:1.5;color:#7c6d55;margin:0}
+.quest-level{font-size:9px;color:#856a3d;margin-top:9px}
+.quest-level b{color:#5d4c2f}
+.btn-play{width:100%;margin-top:12px;background:linear-gradient(110deg,#19b99f,#07978d);color:#fff;border-radius:13px;padding:11px;font-size:11px;box-shadow:0 7px 15px rgba(18,160,140,.17)}
+.btn-play span{font-size:15px}
+.game-progress-card{padding:16px;border-radius:21px;background:linear-gradient(145deg,#f1efff,#e7f1ff);border:1px solid #e1e4fa}
+.progress-card-head{display:flex;justify-content:space-between;color:#35456b;font-size:11px}
+.progress-big{font-size:36px;font-weight:950;letter-spacing:-.06em;color:#6a64ce;margin-top:8px}
+.progress-big small{font-size:17px}
+.game-progress-card p{font-size:9px;margin:0 0 9px;color:#77839c}
+.progress-card-foot{display:flex;justify-content:space-between;margin-top:10px;color:#626e91;font-size:9px;font-weight:850}
+.oli-tip{display:flex;align-items:center;gap:10px;padding:13px;border-radius:18px;background:linear-gradient(120deg,#e6fff6,#edf0ff);border:1px solid #dceeea}
+.oli-tip-face{font-size:36px;flex-shrink:0;animation:landing-bob 4.2s ease-in-out infinite}
+.oli-tip strong{font-size:10px;color:#284364}
+.oli-tip p{font-size:9px;line-height:1.45;margin:3px 0 5px;color:#70809a}
+.oli-tip button{border:0;background:transparent;color:#0b8d7d;font-size:9px;font-weight:950;padding:0}
+.game-disclaimer{text-align:center;color:#9aa5b6;font-size:9px;margin:13px 0 0}
+.celebration-layer{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.confetti-bit{position:absolute;left:var(--x);top:48%;width:9px;height:14px;border-radius:3px;background:var(--color);animation:confetti-pop 1.2s cubic-bezier(.12,.65,.25,1) var(--delay) forwards}
+@keyframes confetti-pop{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),-55vh,0) rotate(var(--spin))}}
+.feedback.good{animation:success-pop .35s ease-out}
+.option.correct{animation:success-pop .32s ease-out}
+@keyframes success-pop{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+.activity-tile{cursor:default}
+.activity-tile .level-pills button{min-height:36px}
+body[data-portal="parent"] .topbar{background:rgba(20,35,67,.97)}
+body[data-portal="parent"] .brand-name{color:#fff}
+body[data-portal="parent"] .brand-tag{color:#b6c5d9}
+body[data-portal="parent"] .navlinks button{color:#c7d3e4}
+body[data-portal="parent"] .navlinks button.active{background:rgba(116,232,206,.16);color:#9bf2db}
+@media(max-width:900px){
+ .landing-page{height:auto;min-height:0;max-height:none}
+ .landing-scene{height:auto;min-height:0}
+ .landing-main{height:auto;min-height:310px}
+ .landing-access{height:auto;min-height:205px}
+ .game-layout{grid-template-columns:minmax(0,1fr) 260px}
+ .journey-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body[data-view="welcome"] main{padding:10px 12px 20px}
+ .landing-scene{padding:22px 16px 12px;border-radius:23px}
+ .landing-main{grid-template-columns:1fr;gap:0}
+ .landing-copy h1{font-size:39px}
+ .landing-character{min-height:215px}
+ .landing-orbit{width:205px}
+ .landing-speech{left:5%;top:2%;font-size:12px}
+ .landing-level{right:2%;bottom:7%;padding:8px 10px}
+ .landing-access{grid-template-columns:1fr;gap:11px}
+ .access-card{min-height:205px;padding:14px}
+ .landing-stats{margin-bottom:7px}
+ .landing-footnote{padding:10px 3px 2px;line-height:1.5}
+ .game-banner{grid-template-columns:1fr 115px;padding:19px 17px;min-height:160px}
+ .game-owl{font-size:77px}
+ .game-banner-character{height:125px}
+ .game-speech{font-size:8px;left:-8px}
+ .game-layout{grid-template-columns:1fr}
+ .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journey-board{padding:15px}
+ .journey-node{min-height:150px}
+ .game-sidebar{grid-template-columns:1fr 1fr}
+ .oli-tip{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .landing-copy h1{font-size:34px}
+ .landing-copy>p{font-size:12px}
+ .landing-benefits{gap:6px}
+ .landing-benefits span{font-size:9px;padding:7px 9px}
+ .landing-stats{gap:9px}
+ .landing-stats strong{font-size:20px}
+ .landing-stats span{font-size:8px}
+ .access-head{gap:9px}
+ .access-avatar{width:44px;height:44px;font-size:25px}
+ .access-title h2{font-size:17px}
+ .access-title p{font-size:9px}
+ .mini-activities span{flex-direction:column;gap:1px}
+ .mini-activities b{font-size:16px}
+ .mini-activities small{font-size:7px}
+ .access-bottom>span{font-size:8px}
+ .access-bottom>strong{font-size:9px;padding:8px 9px}
+ .game-banner{grid-template-columns:1fr 85px}
+ .game-banner h1{font-size:26px}
+ .game-owl{font-size:62px}
+ .game-quick-stats span{font-size:8px;padding:6px 8px}
+ .journey-heading{align-items:flex-start}
+ .journey-heading h2{font-size:18px}
+ .journey-heading p{font-size:9px}
+ .journey-grid{gap:8px}
+ .journey-node{padding:10px;min-height:142px}
+ .node-emoji{width:34px;height:34px;font-size:19px}
+ .journey-node strong{font-size:11px}
+ .node-recommend{font-size:6px}
+ .game-sidebar{grid-template-columns:1fr}
+ .oli-tip{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ .landing-owl,.landing-speech,.landing-spark,.game-banner h1 .wave-hand,.game-owl,.game-star,.journey-node.recommended,.oli-tip-face{animation:none!important}
+ .confetti-bit{display:none!important}
+}
+</style>
+
+<style id="lectoai-3-1-visual-system">
+:root{
+ --deep:#14284e;--deep2:#1c4168;--teal:#17b99d;--teal2:#0e968d;--mint:#d8fff0;
+ --violet:#8b78ef;--violet-soft:#f0edff;--sun:#ffd15e;--coral:#ff8c79;
+ --paper:#f4f7ff;--ink:#1d3151;--muted:#71829b;--stroke:#e4eaf3;
+}
+html,body{min-height:100%;background:var(--paper)}
+body{background:
+ radial-gradient(ellipse at 6% 12%,rgba(72,222,190,.17),transparent 28rem),
+ radial-gradient(ellipse at 97% 18%,rgba(147,128,255,.16),transparent 30rem),
+ linear-gradient(180deg,#f7fbff,#f0f5ff);color:var(--ink)}
+.topbar{height:70px;padding:0 clamp(15px,4vw,58px);background:rgba(255,255,255,.94);border-bottom:1px solid rgba(225,232,243,.85);box-shadow:0 5px 22px rgba(20,40,78,.05)}
+.brand-mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#8af0d4,#1bb99f 65%,#62a7f4);box-shadow:0 8px 18px rgba(23,185,157,.22)}
+.brand-name{font-size:20px;letter-spacing:.1em;color:#087e79}
+.brand-tag{color:#8191a8}
+.navlinks button{border-radius:999px;padding:10px 15px;color:#61718c}
+.navlinks button:hover,.navlinks button.active{background:#e2faf2;color:#087e79}
+main{max-width:1440px;padding:17px 20px 35px}
+body[data-view="welcome"] main{max-width:1580px;padding:10px 18px 14px}
+body[data-view="welcome"] .topbar{height:68px}
+body[data-view="welcome"] #app{min-height:0}
+body[data-view="welcome"] .footer-note{display:none}
+h1,h2,h3{color:var(--ink);font-weight:900;letter-spacing:-.045em}
+p{color:var(--muted)}
+.btn{border-radius:14px;font-weight:900}
+.btn-primary{background:linear-gradient(120deg,#1fc5a6,#07998f);box-shadow:0 8px 18px rgba(16,165,143,.19)}
+.btn-dark{background:linear-gradient(120deg,#233b66,#14284e)}
+.card{border:1px solid rgba(224,232,243,.9);border-radius:23px;box-shadow:0 12px 28px rgba(24,45,80,.055)}
+/* One-screen entry: hero + both user routes visible together */
+.launch-page{height:calc(100dvh - 92px);min-height:620px;max-height:900px}
+.launch-shell{height:100%;min-height:0;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;padding:15px 20px 11px;border-radius:31px;background:
+ radial-gradient(circle at 67% 12%,rgba(72,233,196,.32),transparent 27%),
+ radial-gradient(circle at 0% 100%,rgba(130,130,255,.28),transparent 31%),
+ linear-gradient(115deg,#12264a 0%,#174267 49%,#087f7b 100%);
+ box-shadow:0 24px 58px rgba(19,44,81,.20)}
+.launch-shell:before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.5px);background-size:27px 27px;opacity:.12;mask-image:linear-gradient(90deg,black,transparent 88%)}
+.launch-shell:after{content:"";position:absolute;z-index:-1;width:480px;height:480px;right:28%;bottom:-430px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02),0 0 0 90px rgba(255,255,255,.018)}
+.launch-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;padding:0 5px}
+.launch-kicker{display:inline-flex;align-items:center;gap:8px;color:#b7ffea;font-size:9px;font-weight:950;letter-spacing:.15em}
+.launch-kicker-star{color:#ffd05d;font-size:17px}
+.launch-top-note{display:flex;align-items:center;gap:8px;color:#d4e9f4;font-size:9px;font-weight:750}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#7cf0c9;box-shadow:0 0 0 4px rgba(124,240,201,.13)}
+.launch-top-note b{color:#76e7cb}
+.launch-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(340px,.7fr);gap:17px;padding:10px 0}
+.launch-hero{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(240px,.96fr);align-items:center;overflow:hidden;border-radius:25px;padding:clamp(18px,2.2vw,32px);background:
+ radial-gradient(circle at 78% 48%,rgba(120,245,214,.16),transparent 35%),
+ linear-gradient(130deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+ border:1px solid rgba(255,255,255,.12)}
+.launch-copy{position:relative;z-index:3;max-width:550px}
+.launch-overline{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(126,244,210,.13);border:1px solid rgba(155,255,225,.2);color:#a7f5dc;font-size:9px;font-weight:950;letter-spacing:.15em}
+.launch-copy h1{color:#fff;font-size:clamp(36px,4vw,59px);line-height:.99;letter-spacing:-.06em;margin:17px 0 13px}
+.launch-copy h1 span{background:linear-gradient(90deg,#75f0ce,#a8d7ff 55%,#ffd09e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.launch-copy>p{max-width:480px;color:#d5e7f3;font-size:clamp(12px,1.1vw,15px);line-height:1.7;margin:0}
+.launch-perks{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+.launch-perks span{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);color:#f3fffb;font-size:9px;font-weight:850}
+.launch-numbers{display:flex;align-items:center;gap:17px;margin-top:23px}
+.launch-numbers div{display:flex;align-items:center;gap:8px}
+.launch-numbers strong{font-size:27px;color:#86f2d2;font-weight:1000;line-height:1}
+.launch-numbers span{font-size:9px;line-height:1.25;color:#d7e8f2}
+.launch-numbers i{height:28px;width:1px;background:rgba(255,255,255,.23)}
+.launch-art{position:relative;display:grid;place-items:center;min-height:300px}
+.launch-sun{position:absolute;width:min(27vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#d8fff3 23%,#8de8d7 58%,#4caec2 100%);box-shadow:0 25px 60px rgba(0,0,0,.18),inset 0 0 40px rgba(255,255,255,.55)}
+.launch-orbit{position:absolute;border:1px solid rgba(255,255,255,.25);border-radius:50%;pointer-events:none}
+.orbit-back{width:min(32vw,365px);aspect-ratio:1;transform:rotate(-25deg) scaleY(.48)}
+.orbit-front{width:min(30vw,345px);aspect-ratio:1;transform:rotate(24deg) scaleY(.35);border-style:dashed}
+.launch-owl-wrap{position:relative;z-index:2;width:min(28vw,310px);aspect-ratio:1;display:grid;place-items:center;animation:oli-hover 4.2s ease-in-out infinite}
+.launch-owl{width:100%;height:100%;filter:drop-shadow(0 18px 15px rgba(10,50,68,.22))}
+@keyframes oli-hover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.launch-bubble{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;padding:10px 13px;border-radius:15px;background:#fff;color:#243b5c;box-shadow:0 12px 25px rgba(5,25,52,.19)}
+.bubble-abc{left:0;top:14%;flex-direction:column;align-items:flex-start;transform:rotate(-5deg)}
+.bubble-abc b{font-size:16px;letter-spacing:.12em;color:#138f83}
+.bubble-abc small{font-size:8px;color:#7d8ba0;font-weight:800}
+.bubble-star{right:0;bottom:13%;gap:4px;transform:rotate(4deg)}
+.bubble-star span{font-size:18px}.bubble-star b{font-size:14px;color:#138f83}.bubble-star small{font-size:8px;color:#7d8ba0}
+.launch-spark{position:absolute;color:#ffd35f;font-size:25px;animation:launch-sparkle 2.5s ease-in-out infinite;text-shadow:0 0 12px rgba(255,213,95,.4)}
+.ls-one{right:13%;top:15%}.ls-two{left:12%;bottom:16%;animation-delay:.7s}.ls-three{right:12%;top:61%;animation-delay:1.2s}
+@keyframes launch-sparkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.22) rotate(22deg)}}
+.launch-gate{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(18px,2vw,28px);border-radius:25px;background:linear-gradient(145deg,#f9fffd,#eaf9f7 52%,#f2efff);box-shadow:0 18px 40px rgba(5,25,52,.18);border:1px solid rgba(255,255,255,.8)}
+.gate-heading{margin-bottom:3px}
+.gate-heading>span{font-size:9px;font-weight:1000;letter-spacing:.15em;color:#138f83}
+.gate-heading h2{font-size:clamp(23px,2.2vw,31px);margin:7px 0 4px;color:#1b3153}
+.gate-heading p{font-size:10px;color:#7a89a0;margin:0}
+.gate-choice{width:100%;min-height:112px;display:flex;align-items:center;gap:13px;text-align:left;padding:15px;border:2px solid transparent;border-radius:19px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+.gate-choice:hover{transform:translateY(-4px) scale(1.012);box-shadow:0 14px 25px rgba(24,49,83,.13)}
+.gate-choice:focus-visible{outline:4px solid #ffd15e;outline-offset:3px}
+.gate-kids{background:linear-gradient(115deg,#c8f8e7,#a7edda 58%,#c6f0ff);border-color:#b7eadb}
+.gate-family{background:linear-gradient(115deg,#e9e4ff,#d9d8ff 58%,#ffe5d9);border-color:#ded9ff}
+.gate-icon{width:58px;height:58px;display:grid;place-items:center;flex-shrink:0;border-radius:18px;background:rgba(255,255,255,.72);font-size:32px;box-shadow:0 7px 15px rgba(30,61,89,.08)}
+.gate-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.gate-text small{font-size:8px;font-weight:1000;letter-spacing:.14em;color:#087f77}
+.gate-family .gate-text small{color:#6854c5}
+.gate-text strong{font-size:clamp(15px,1.45vw,19px);font-weight:1000;color:#203756}
+.gate-text em{font-size:9px;line-height:1.4;color:#62738c;font-style:normal}
+.gate-arrow{width:35px;height:35px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:#fff;color:#0d9b88;font-size:21px;box-shadow:0 5px 12px rgba(30,61,89,.1)}
+.gate-family .gate-arrow{color:#735dd3}
+.gate-trust{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9)}
+.gate-trust>span{font-size:20px}
+.gate-trust strong,.gate-trust small{display:block}
+.gate-trust strong{font-size:9px;color:#304565}.gate-trust small{font-size:8px;color:#8190a5;margin-top:3px}
+.gate-help{text-align:center;color:#168e7f;font-size:9px;font-weight:900}
+.launch-bottom{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:39px;padding:5px 5px 0}
+.launch-bottom-title{font-size:8px;letter-spacing:.1em;font-weight:1000;color:#b9f7e6;white-space:nowrap}
+.launch-bottom-title span{color:#ffd15e;font-size:13px}
+.launch-skill-list{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.launch-skill-list span{padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);color:#e9f8f7;font-size:8px;font-weight:800;white-space:nowrap}
+.launch-disclaimer{font-size:7px;color:rgba(231,245,250,.68);text-align:right;max-width:185px;line-height:1.3}
+/* Name-only child entry */
+.student-entry-page{min-height:calc(100dvh - 125px);display:grid;place-items:center;padding:24px 12px}
+.student-entry-card{position:relative;width:min(100%,500px);padding:34px clamp(22px,5vw,48px) 26px;text-align:center;border-radius:31px;background:linear-gradient(155deg,#fff,#f5fffb 60%,#f1efff);border:1px solid #fff;box-shadow:0 24px 60px rgba(23,49,85,.12);overflow:hidden}
+.student-entry-card:before{content:"";position:absolute;width:250px;height:250px;left:-120px;top:-145px;border-radius:50%;background:#c9fae8;opacity:.75}
+.student-entry-card:after{content:"";position:absolute;width:200px;height:200px;right:-100px;bottom:-130px;border-radius:50%;background:#e5ddff;opacity:.7}
+.entry-back{position:absolute;z-index:3;top:17px;left:18px;border:0;width:37px;height:37px;border-radius:12px;background:#edf5f6;color:#3c6071;font-size:20px}
+.entry-mascot{position:relative;z-index:1;width:88px;height:88px;display:grid;place-items:center;margin:0 auto 12px;border-radius:29px;background:linear-gradient(145deg,#bff9e7,#78dfd0);font-size:55px;box-shadow:0 12px 24px rgba(23,185,157,.16);animation:oli-hover 4s ease-in-out infinite}
+.entry-mascot span{position:absolute;right:-8px;top:-7px;color:#ffbf48;font-size:25px}
+.entry-kicker{position:relative;z-index:1;font-size:9px;font-weight:1000;letter-spacing:.14em;color:#118d7e}
+.student-entry-card h1{position:relative;z-index:1;font-size:36px;margin:8px 0 7px;color:#1b3153}
+.student-entry-card>p{position:relative;z-index:1;font-size:13px;margin-bottom:23px}
+.student-name-form{position:relative;z-index:1;text-align:left}
+.student-name-form label{display:block;font-size:11px;font-weight:950;color:#415573;margin-bottom:8px}
+.student-name-form input{width:100%;height:62px;border:2px solid #d9eee8;background:#fff;border-radius:17px;padding:0 18px;font-size:21px;font-weight:850;color:#203756;box-shadow:inset 0 2px 5px rgba(30,60,80,.03)}
+.student-name-form input:focus{border-color:#2bc4a6;box-shadow:0 0 0 5px rgba(43,196,166,.12);outline:none}
+.student-name-form input::placeholder{color:#b3bfce;font-weight:600}
+.student-enter-btn{width:100%;height:57px;margin-top:14px;border:0;border-radius:16px;background:linear-gradient(110deg,#21c6a5,#0d9c8e);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:1000;box-shadow:0 10px 22px rgba(18,171,146,.2);transition:transform .2s,box-shadow .2s}
+.student-enter-btn:hover{transform:translateY(-3px);box-shadow:0 15px 26px rgba(18,171,146,.25)}
+.student-enter-btn b{font-size:21px}
+.entry-hint{position:relative;z-index:1;display:flex;align-items:flex-start;gap:8px;text-align:left;padding:12px;margin-top:17px;border-radius:14px;background:#eefaf6;color:#61758b;font-size:9px;line-height:1.5}
+.entry-hint span{font-size:16px}
+.entry-footer{position:relative;z-index:1;margin-top:17px;color:#9b8bdd;font-size:10px;font-weight:850}
+/* Family portal */
+body[data-portal="parent"] .topbar{background:rgba(20,39,75,.97);border-color:rgba(255,255,255,.08)}
+body[data-portal="parent"] .brand-name{color:#fff}
+body[data-portal="parent"] .brand-tag{color:#b8c8dc}
+body[data-portal="parent"] .navlinks button{color:#d0daea}
+body[data-portal="parent"] .navlinks button.active,body[data-portal="parent"] .navlinks button:hover{background:rgba(111,238,206,.15);color:#9af4dc}
+body[data-portal="parent"] .user-chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.12);color:#fff}
+.family-welcome-banner{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:27px 31px;border-radius:25px;background:linear-gradient(110deg,#182d52,#304d7c 60%,#6676bd);box-shadow:0 16px 34px rgba(24,45,80,.16)}
+.family-welcome-banner h1{color:#fff;font-size:32px;margin:9px 0 4px}
+.family-welcome-banner p{color:#d6e2f1;margin:0;font-size:12px}
+.family-kicker{color:#bcefe0;font-size:9px;font-weight:950;letter-spacing:.14em}
+.family-welcome-art{font-size:70px;filter:drop-shadow(0 10px 9px rgba(0,0,0,.15))}
+.child-access-note{font-size:9px;font-weight:900;color:#0c947e;margin-top:8px}
+.family-empty{padding:27px;text-align:center;border:1px dashed #cbd8e7;background:rgba(255,255,255,.7);border-radius:22px}
+.family-empty>span{display:block;font-size:40px;margin-bottom:8px}
+.family-empty p{font-size:11px;margin-bottom:12px}
+.family-empty-wide{margin-top:17px}
+.family-form-card{box-shadow:0 12px 27px rgba(24,45,80,.06)}
+.family-roster{box-shadow:0 12px 27px rgba(24,45,80,.06)}
+.family-roster-item{justify-content:flex-start;gap:11px}
+.roster-avatar{width:39px;height:39px;display:grid;place-items:center;background:#e9f6ff;border-radius:13px;font-size:21px}
+.roster-detail{flex:1;min-width:0}
+.family-security-note{margin-top:16px;background:#fff7e4;border:1px solid #f5e6bd}
+/* Duolingo-inspired but original game world */
+.adventure-home{max-width:1360px;margin:0 auto}
+.adventure-welcome{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 180px;align-items:center;gap:15px;padding:21px 28px;border-radius:27px;background:
+ radial-gradient(circle at 85% 15%,rgba(117,245,210,.45),transparent 27%),
+ linear-gradient(112deg,#17335f,#126e7d 68%,#13a18d);box-shadow:0 17px 38px rgba(20,67,91,.17)}
+.adventure-welcome:after{content:"";position:absolute;width:330px;height:330px;right:7%;bottom:-265px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 22px rgba(255,255,255,.03),0 0 0 45px rgba(255,255,255,.025)}
+.adventure-greeting{position:relative;z-index:2}
+.adventure-kicker{display:inline-block;color:#b9ffea;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 10px;font-size:9px;font-weight:950;letter-spacing:.13em}
+.adventure-greeting h1{font-size:clamp(28px,3vw,38px);color:#fff;margin:10px 0 4px}
+.adventure-greeting>p{font-size:11px;color:#d7eaf1;margin:0}
+.adventure-score-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.adventure-score-row span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.14);padding:7px 10px;border-radius:999px;color:#f3fffc;font-size:9px}
+.adventure-score-row b{color:#a1f4dc}
+.adventure-oli{height:135px;position:relative;display:grid;place-items:center}
+.oli-big{font-size:98px;filter:drop-shadow(0 13px 10px rgba(0,0,0,.2));animation:oli-hover 4.2s ease-in-out infinite}
+.oli-cloud{position:absolute;z-index:2;left:-20px;top:0;background:#fff;color:#1e4262;padding:8px 11px;border-radius:13px 13px 13px 3px;font-size:9px;font-weight:1000;transform:rotate(-5deg);box-shadow:0 7px 15px rgba(0,0,0,.12)}
+.oli-twinkle{position:absolute;color:#ffce58;animation:launch-sparkle 2s infinite}
+.twinkle-a{right:4px;top:10px;font-size:24px}.twinkle-b{left:14px;bottom:8px;font-size:18px;animation-delay:.8s}
+.adventure-columns{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:15px;margin-top:15px;align-items:start}
+.adventure-map-card{padding:18px 20px 14px;border-radius:24px;background:linear-gradient(145deg,#fff,#f8fffc 72%,#f2f1ff);border:1px solid #e4ecf2;box-shadow:0 12px 28px rgba(24,45,80,.06)}
+.adventure-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.map-kicker{font-size:9px;font-weight:1000;letter-spacing:.12em;color:#0c9582}
+.adventure-map-heading h2{font-size:22px;margin:5px 0 3px}
+.adventure-map-heading p{font-size:10px;margin:0;color:#8090a6}
+.map-progress-badge{width:62px;height:62px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#fff2c8,#ffe29a);box-shadow:0 7px 16px rgba(201,157,53,.12);flex-shrink:0}
+.map-progress-badge strong{font-size:17px;color:#866018}.map-progress-badge small{font-size:7px;color:#9c7b38;font-weight:850}
+.adventure-map{position:relative;height:305px;margin:6px 0 0;overflow:hidden}
+.map-trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map-stop{position:absolute;z-index:2;width:112px;min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:0 4px;border:0;background:transparent;cursor:pointer;transform:translate(-50%,-50%);transition:transform .18s}
+.map-stop:hover{transform:translate(-50%,-54%) scale(1.06)}
+.map-stop:focus-visible{outline:3px solid #f4c24e;outline-offset:4px;border-radius:18px}
+.map-stop-orb{width:70px;height:70px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e8fff6);border:4px solid #fff;box-shadow:0 8px 0 #cce8df,0 12px 20px rgba(31,76,83,.12);font-size:32px;transition:transform .18s}
+.map-stop-2 .map-stop-orb,.map-stop-5 .map-stop-orb{background:linear-gradient(145deg,#fff,#f0eaff);box-shadow:0 8px 0 #ddd7f7,0 12px 20px rgba(61,54,114,.1)}
+.map-stop-3 .map-stop-orb,.map-stop-6 .map-stop-orb{background:linear-gradient(145deg,#fff,#fff5d8);box-shadow:0 8px 0 #f4e4b4,0 12px 20px rgba(117,88,26,.1)}
+.map-stop-4 .map-stop-orb,.map-stop-7 .map-stop-orb{background:linear-gradient(145deg,#fff,#ffeae5);box-shadow:0 8px 0 #f3d4ce,0 12px 20px rgba(117,65,55,.1)}
+.map-stop strong{font-size:10px;color:#2b4263;margin-top:10px;text-align:center}
+.map-stop small{font-size:8px;color:#8794a8;margin-top:3px}
+.map-stop-progress{width:70px;height:5px;background:#e8eef2;border-radius:99px;margin-top:6px;overflow:hidden}
+.map-stop-progress i{display:block;height:100%;background:linear-gradient(90deg,#21c5a6,#78b8f2);border-radius:99px}
+.map-stop-1{left:8%;top:59%}.map-stop-2{left:22%;top:24%}.map-stop-3{left:36%;top:59%}.map-stop-4{left:50%;top:24%}.map-stop-5{left:64%;top:59%}.map-stop-6{left:78%;top:24%}.map-stop-7{left:92%;top:59%}
+.map-stop-recommended .map-stop-orb{border-color:#ffd25c;box-shadow:0 8px 0 #e5c05b,0 0 0 5px rgba(255,207,81,.18),0 14px 23px rgba(31,76,83,.14);animation:map-pulse 2.4s infinite}
+@keyframes map-pulse{0%,100%{box-shadow:0 8px 0 #e5c05b,0 0 0 4px rgba(255,207,81,.13),0 12px 20px rgba(31,76,83,.12)}50%{box-shadow:0 8px 0 #e5c05b,0 0 0 8px rgba(255,207,81,.22),0 15px 24px rgba(31,76,83,.14)}}
+.map-rec-tag{position:absolute;top:-14px;white-space:nowrap;background:#ffcf58;color:#775417;padding:4px 7px;border-radius:999px;font-size:7px;font-weight:1000;box-shadow:0 4px 8px rgba(140,103,23,.12)}
+.map-bottom-note{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:11px;border-top:1px solid #eaf0f2;color:#7b8ba0;font-size:8px;font-weight:800}
+.map-bottom-note button{border:0;background:none;color:#078f7d;font-size:9px;font-weight:950}
+.adventure-side{display:grid;gap:11px}
+.daily-quest-card{padding:16px;border-radius:21px;background:linear-gradient(145deg,#fff5d9,#ffe8d5);border:1px solid #f5e2b5;box-shadow:0 10px 23px rgba(171,125,53,.07)}
+.daily-quest-top{display:flex;justify-content:space-between;align-items:center;color:#987020;font-size:8px;font-weight:1000;letter-spacing:.12em}
+.daily-quest-emoji{font-size:26px}
+.daily-quest-card h3{font-size:15px;color:#34435c;margin:7px 0 4px}
+.daily-quest-card p{font-size:9px;color:#7d6d55;line-height:1.5;margin:0}
+.daily-level{font-size:8px;color:#927a4c;margin-top:9px}.daily-level b{color:#654e26}
+.daily-quest-card>button{width:100%;margin-top:11px;padding:10px;border:0;border-radius:12px;background:linear-gradient(110deg,#19b99f,#0c9b8e);color:#fff;font-size:10px;font-weight:1000;box-shadow:0 7px 14px rgba(16,157,139,.17)}
+.daily-quest-card>button span{font-size:15px;margin-left:5px}
+.adventure-progress-card{padding:15px;border-radius:20px;background:linear-gradient(145deg,#f1efff,#e8f3ff);border:1px solid #e2e3f9}
+.adventure-card-head{display:flex;justify-content:space-between;color:#3c4b6b;font-size:10px}
+.adventure-card-head span{font-size:18px}
+.collection-stars{font-size:31px;color:#6e61d1;font-weight:1000;letter-spacing:-.05em;margin-top:6px}
+.collection-stars small{font-size:9px;color:#7e82a5;letter-spacing:0;margin-left:5px}
+.collection-track{height:7px;border-radius:99px;background:rgba(255,255,255,.85);overflow:hidden;margin:7px 0}
+.collection-track i{display:block;height:100%;background:linear-gradient(90deg,#9a83f1,#54c9ad);border-radius:99px}
+.adventure-progress-card p{font-size:8px;color:#7b83a0;margin:0 0 7px}
+.adventure-progress-card button{border:0;background:none;color:#655bc5;font-size:9px;font-weight:1000;padding:0}
+.adventure-oli-tip{display:flex;gap:9px;align-items:center;padding:12px;border-radius:17px;background:linear-gradient(120deg,#e4fff5,#efefff);border:1px solid #dfeeea}
+.adventure-oli-tip>span{font-size:34px;animation:oli-hover 4s infinite}
+.adventure-oli-tip strong{font-size:9px;color:#294363}
+.adventure-oli-tip p{font-size:8px;line-height:1.45;margin:3px 0 4px;color:#75859c}
+.adventure-oli-tip button{border:0;background:none;padding:0;color:#078e7d;font-size:8px;font-weight:1000}
+.adventure-footer{text-align:center;padding:11px 5px;color:#8593a7;font-size:8px;font-weight:800}
+/* Bigger, game-like activity controls */
+.exercise-shell{max-width:900px;margin:0 auto}
+.exercise-top{display:flex;align-items:center;gap:15px;margin-bottom:17px}
+.step-dots{display:flex;align-items:center;gap:6px;flex:1}
+.step-dot{height:9px;flex:1;border-radius:99px;background:#e0e8ef}
+.step-dot.done{background:linear-gradient(90deg,#1bc3a3,#7bd8c0)}
+.exercise-card{padding:clamp(20px,4vw,36px);border-radius:28px;background:linear-gradient(155deg,#fff,#f5fffb 65%,#f3f1ff);box-shadow:0 18px 42px rgba(24,45,80,.08)}
+.exercise-emoji{width:86px;height:86px;border-radius:26px;background:linear-gradient(145deg,#dffff2,#e7e4ff);display:grid;place-items:center;font-size:44px;margin:14px auto 16px;box-shadow:0 9px 18px rgba(54,92,117,.08)}
+.question{font-size:clamp(21px,3vw,29px);font-weight:950;line-height:1.35;color:#1f3658;text-align:center;margin:14px auto 18px;max-width:650px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px auto;max-width:620px}
+.option{min-height:66px;border:2px solid #e1eaf0;border-radius:17px;background:linear-gradient(145deg,#fff,#f7fbff);color:#27415f;font-size:20px;font-weight:900;box-shadow:0 5px 0 #e8edf3;transition:transform .15s,border-color .15s,background .15s}
+.option:hover:not(:disabled){transform:translateY(-3px);border-color:#75d8c4;background:#effff8;box-shadow:0 8px 0 #d3eee5}
+.option.correct{background:#ddfaec;border-color:#40c79e;box-shadow:0 5px 0 #a5e6cb}
+.option.wrong{background:#fff0eb;border-color:#ff9a84;box-shadow:0 5px 0 #f4c8bd}
+.text-answer{display:flex;gap:9px;max-width:540px;margin:18px auto}
+.text-answer input{flex:1;min-width:0;border:2px solid #dcebe7;border-radius:15px;padding:14px;font-size:19px;font-weight:850}
+.built-answer,.token-bank{justify-content:center;gap:9px;margin:14px auto}
+.token{border:2px solid #cdece2;border-radius:13px;background:#effff8;color:#176e65;padding:12px 16px;font-size:17px;font-weight:950;box-shadow:0 4px 0 #d8eee7}
+.feedback{max-width:620px;margin:15px auto;border-radius:17px;padding:14px 16px;font-size:12px}
+.feedback.good{background:#e1faed;border:1px solid #b4e9d0;color:#1a785d}
+.feedback.try{background:#fff5dd;border:1px solid #f5e4b7;color:#806221}
+.exercise-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}
+.oli-note{border-radius:19px;background:linear-gradient(120deg,#e6fff5,#f0efff);border:1px solid #dfeeea;padding:14px 18px}
+.oli-note p{font-size:11px;margin:4px 0 0}
+.result-card{border-radius:29px;background:linear-gradient(150deg,#fff,#f1fff8 60%,#f1efff);box-shadow:0 22px 50px rgba(24,45,80,.09)}
+.result-number{font-size:60px;font-weight:1000;letter-spacing:-.07em;background:linear-gradient(90deg,#12ae98,#7b75e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Confetti, accessibility and responsive layout */
+.celebration-layer{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.confetti-bit{position:absolute;left:var(--x);top:48%;width:9px;height:14px;border-radius:3px;background:var(--color);animation:confetti-pop 1.2s cubic-bezier(.12,.65,.25,1) var(--delay) forwards}
+@keyframes confetti-pop{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),-55vh,0) rotate(var(--spin))}}
+@media(max-width:1100px){
+ .launch-grid{grid-template-columns:minmax(0,1.12fr) minmax(315px,.88fr)}
+ .launch-hero{grid-template-columns:1fr .8fr}
+ .launch-art{min-height:250px}
+ .launch-copy h1{font-size:clamp(34px,4vw,48px)}
+ .launch-bottom{grid-template-columns:1fr;gap:5px;text-align:center}
+ .launch-bottom-title{display:none}
+ .launch-disclaimer{max-width:none;text-align:center}
+ .adventure-columns{grid-template-columns:minmax(0,1fr) 245px}
+ .map-stop{width:95px}
+ .map-stop-orb{width:61px;height:61px;font-size:28px;border-radius:22px}
+}
+@media(max-width:820px){
+ .launch-page{height:auto;min-height:0;max-height:none}
+ .launch-shell{height:auto;min-height:0;padding:15px;border-radius:24px}
+ .launch-grid{grid-template-columns:1fr;gap:13px}
+ .launch-hero{min-height:330px;grid-template-columns:1.1fr .9fr}
+ .launch-art{min-height:260px}
+ .launch-sun{width:240px}
+ .launch-owl-wrap{width:235px}
+ .orbit-back{width:270px}.orbit-front{width:250px}
+ .launch-gate{padding:18px}
+ .gate-choice{min-height:100px}
+ .launch-bottom{padding-top:12px}
+ .launch-skill-list{gap:5px}
+ .adventure-columns{grid-template-columns:1fr}
+ .adventure-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .adventure-oli-tip{grid-column:1/-1}
+ .adventure-map{height:285px}
+ .map-stop-1{left:8%}.map-stop-2{left:22%}.map-stop-3{left:36%}.map-stop-4{left:50%}.map-stop-5{left:64%}.map-stop-6{left:78%}.map-stop-7{left:92%}
+}
+@media(max-width:600px){
+ main{padding:12px 12px 30px}
+ .topbar{height:64px;padding:0 13px}
+ .brand-mark{width:40px;height:40px;font-size:23px}
+ .brand-name{font-size:17px}.brand-tag{display:none}
+ .launch-topline{justify-content:center}
+ .launch-top-note{display:none}
+ .launch-hero{grid-template-columns:1fr;min-height:0;padding:21px 18px 5px}
+ .launch-copy h1{font-size:39px}
+ .launch-copy>p{font-size:12px}
+ .launch-art{min-height:225px}
+ .launch-sun{width:205px}
+ .launch-owl-wrap{width:205px}
+ .orbit-back{width:230px}.orbit-front{width:215px}
+ .bubble-abc{left:3%;top:7%}.bubble-star{right:1%;bottom:8%}
+ .launch-perks span{font-size:8px}
+ .launch-numbers{gap:12px;margin:16px 0}
+ .launch-numbers strong{font-size:23px}
+ .launch-numbers span{font-size:8px}
+ .launch-gate{padding:16px}
+ .gate-heading h2{font-size:24px}
+ .gate-choice{min-height:92px;padding:12px;gap:10px}
+ .gate-icon{width:48px;height:48px;font-size:27px}
+ .gate-text strong{font-size:15px}
+ .launch-skill-list span{font-size:7px}
+ .launch-disclaimer{font-size:7px}
+ .student-entry-page{min-height:calc(100dvh - 90px)}
+ .student-entry-card{padding:31px 20px 23px}
+ .student-entry-card h1{font-size:31px}
+ .adventure-welcome{grid-template-columns:1fr 92px;padding:17px 15px;min-height:145px}
+ .adventure-greeting h1{font-size:27px}
+ .adventure-greeting>p{font-size:9px}
+ .adventure-score-row{gap:5px}
+ .adventure-score-row span{font-size:7px;padding:6px 7px}
+ .adventure-oli{height:100px}
+ .oli-big{font-size:66px}
+ .oli-cloud{font-size:7px;left:-14px;padding:6px 8px}
+ .adventure-map-card{padding:14px 12px}
+ .adventure-map-heading h2{font-size:18px}
+ .adventure-map-heading p{font-size:8px}
+ .map-progress-badge{width:52px;height:52px;border-radius:16px}
+ .adventure-map{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px 4px}
+ .map-trail{display:none}
+ .map-stop{position:relative;left:auto!important;top:auto!important;transform:none;width:auto;min-height:120px;padding:7px;border-radius:17px;background:rgba(255,255,255,.65);border:1px solid #e6efeb}
+ .map-stop:hover{transform:translateY(-3px)}
+ .map-stop-orb{width:57px;height:57px}
+ .map-stop strong{font-size:10px;margin-top:7px}
+ .map-rec-tag{top:-7px}
+ .map-bottom-note{font-size:7px}
+ .adventure-side{grid-template-columns:1fr}
+ .adventure-oli-tip{grid-column:auto}
+ .options{gap:8px}
+ .option{min-height:58px;font-size:17px}
+ .exercise-card{padding:18px 14px}
+ .question{font-size:20px}
+ .family-welcome-banner{padding:20px}
+ .family-welcome-banner h1{font-size:25px}
+ .family-welcome-art{font-size:52px}
+ .children-grid,.parent-grid{grid-template-columns:1fr}
+ .child-card{flex-wrap:wrap}
+ .child-actions{width:100%;justify-content:flex-end}
+}
+@media(prefers-reduced-motion:reduce){
+ .launch-owl-wrap,.launch-spark,.entry-mascot,.oli-big,.oli-twinkle,.map-stop-recommended .map-stop-orb,.adventure-oli-tip>span{animation:none!important}
+ .confetti-bit{display:none!important}
+ *{scroll-behavior:auto!important}
+}
+</style>
+
+
+<style id="lectoai-3-1-1-navigation">
+.entry-back-labeled{
+ position:absolute;z-index:5;top:18px;left:18px;width:auto;height:39px;
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ padding:0 13px;border:1px solid #dcebe8;border-radius:13px;
+ background:#fff;color:#31536a;font-size:10px;font-weight:950;
+ box-shadow:0 5px 13px rgba(26,60,80,.08);cursor:pointer;
+ transition:transform .18s,background .18s,box-shadow .18s
+}
+.entry-back-labeled span,.form-back-link span{font-size:17px;line-height:1}
+.entry-back-labeled:hover,.form-back-link:hover{transform:translateX(-2px);background:#eafaf4;box-shadow:0 7px 16px rgba(26,100,87,.1)}
+.student-entry-card{padding-top:72px}
+.form-back-link{
+ display:inline-flex;align-items:center;gap:8px;min-height:38px;
+ padding:0 12px;margin:0 0 17px;border:1px solid #dfe9ed;border-radius:12px;
+ background:#f7fbff;color:#47627d;font-size:10px;font-weight:950;cursor:pointer;
+ transition:transform .18s,background .18s
+}
+.family-form-card .eyebrow{display:block}
+@media(max-width:600px){
+ .entry-back-labeled{top:13px;left:13px;min-height:37px}
+ .student-entry-card{padding-top:68px}
+}
+</style>
+
+
+<style id="lectoai-3-2-profile-management">
+.children-page-back{
+ display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 17px;
+ margin:0 0 18px;border:1px solid #d8e8e7;border-radius:14px;
+ background:#fff;color:#244b63;font-size:13px;font-weight:900;
+ box-shadow:0 7px 20px rgba(27,69,83,.07);cursor:pointer;
+ transition:transform .18s,background .18s,box-shadow .18s
+}
+.children-page-back span{font-size:20px;line-height:1}
+.children-page-back:hover,.form-back-link:hover{transform:translateX(-3px);background:#eafaf4;box-shadow:0 9px 22px rgba(26,100,87,.12)}
+.child-form-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.form-back-link,.form-cancel-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;
+ padding:0 14px;margin:0;border:1px solid #d7e7e8;border-radius:13px;
+ background:#f7fbff;color:#31566c;font-size:12px;font-weight:950;cursor:pointer;
+ transition:transform .18s,background .18s,box-shadow .18s
+}
+.form-back-link span{font-size:20px;line-height:1}
+.form-cancel-link{background:#fff7eb;color:#8b5c20;border-color:#f3dfc2}
+.family-form-card{position:relative;overflow:visible}
+.family-form-card h2{color:#183653}
+.family-form-card .child-save-btn{width:100%;min-height:48px}
+.profile-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.profile-actions .btn{white-space:nowrap}
+.btn-danger-outline{
+ border:1px solid #f2c9c5!important;background:#fff7f6!important;color:#b44742!important;
+}
+.btn-danger-outline:hover{background:#ffe9e6!important;border-color:#eaa6a0!important}
+.family-roster-item{align-items:center;gap:12px}
+.family-roster-item .roster-detail{min-width:100px;flex:1}
+.roster-actions{justify-content:flex-end}
+.children-management-page .family-manage-grid{gap:20px}
+.student-entry-card{position:relative;padding-top:86px}
+.entry-back-labeled{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ width:auto;min-width:145px;height:42px;padding:0 15px;
+ border:1px solid #d7e7e8;background:#fff;color:#31566c;
+ border-radius:13px;font-size:12px;font-weight:950;
+ box-shadow:0 6px 17px rgba(26,60,80,.1);cursor:pointer
+}
+.entry-back-labeled:hover{background:#eafaf4;transform:translateX(-3px)}
+@media(max-width:760px){
+ .children-management-page .family-manage-grid{grid-template-columns:1fr}
+ .family-roster-item{align-items:flex-start;flex-wrap:wrap}
+ .roster-actions{width:100%;justify-content:flex-start;margin-left:50px}
+ .profile-actions .btn{min-height:36px}
+ .children-page-back{width:100%;justify-content:flex-start}
+}
+</style>
+
+
+<style id="lectoai-3-2-1-verification">
+.version-tag{display:inline-flex;vertical-align:middle;margin-left:8px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.16);color:#d9fff6;font-size:9px;font-weight:950;letter-spacing:.08em}
+.duplicate-profile-warning{display:flex;flex-direction:column;gap:5px;margin:0 0 18px;padding:14px 17px;border:1px solid #f1d39d;border-radius:15px;background:#fff9e9;color:#79551e;font-size:12px;line-height:1.5}
+.duplicate-profile-warning strong{font-size:13px}
+</style>
+
+<style id="lectoai-4-adventure-world">
+.world-map-card{padding-bottom:26px}
+.world-map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0 12px}
+.world-map-stop{position:relative;display:flex;align-items:center;gap:15px;min-height:132px;padding:18px 20px;border:1px solid rgba(39,74,104,.09);border-radius:24px;text-align:left;background:#fff;box-shadow:0 10px 28px rgba(36,64,100,.07);cursor:pointer;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.world-map-stop:hover{transform:translateY(-4px);box-shadow:0 17px 34px rgba(36,64,100,.13);border-color:rgba(36,173,155,.4)}
+.world-map-stop:focus-visible,.world-back-button:focus-visible,.match-card:focus-visible{outline:3px solid #22bfa4;outline-offset:3px}
+.world-map-number{position:absolute;right:16px;top:12px;font-size:11px;font-weight:950;letter-spacing:.12em;color:#8195a7}
+.world-map-scene{display:grid;place-items:center;flex:0 0 76px;height:76px;border-radius:22px;font-size:35px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.world-map-copy{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;padding-right:10px}
+.world-map-copy strong{font-size:16px;color:#193553;line-height:1.2}
+.world-map-copy small{font-size:11px;color:#627a91;line-height:1.35}
+.world-map-copy em{font-style:normal;font-size:10px;color:#71859a}
+.world-map-progress,.world-progress-track{display:block;width:100%;height:7px;border-radius:20px;background:rgba(42,76,107,.1);overflow:hidden}
+.world-map-progress i,.world-progress-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#31c9a9,#6f9ff4);transition:width .4s}
+.world-map-arrow{font-size:22px;font-weight:900;color:#1a9e94}
+.world-recommended{border:2px solid #31c9a9}
+.world-recommend-tag{position:absolute;bottom:10px;right:14px;padding:4px 8px;border-radius:99px;background:#e1faf2;color:#087e72;font-size:9px;font-weight:950}
+.world-theme-mint{background:linear-gradient(130deg,#e3fbf2,#dff4f8)}
+.world-theme-blue{background:linear-gradient(130deg,#e5f3ff,#e6edff)}
+.world-theme-violet{background:linear-gradient(130deg,#f0eaff,#e7eaff)}
+.world-theme-coral{background:linear-gradient(130deg,#fff0e7,#ffe8ee)}
+.world-theme-gold{background:linear-gradient(130deg,#fff7df,#fff0d5)}
+.world-theme-sky{background:linear-gradient(130deg,#e4f6ff,#e9f2ff)}
+.world-theme-rose{background:linear-gradient(130deg,#ffedf2,#f4eaff)}
+.world-catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.world-catalogue-card{display:flex;gap:18px;align-items:center;padding:20px;border:1px solid rgba(40,70,100,.09);border-radius:25px;box-shadow:0 10px 28px rgba(36,64,100,.07)}
+.catalogue-scene{display:grid;place-items:center;flex:0 0 112px;min-height:120px;border-radius:22px;background:rgba(255,255,255,.68);font-size:39px;text-align:center}
+.catalogue-info{min-width:0;flex:1}
+.catalogue-info h2{font-size:20px;margin:3px 0 6px;color:#193553}
+.catalogue-info p{font-size:12px;color:#607891;min-height:34px}
+.catalogue-info small{display:block;margin:6px 0 10px;color:#647c91}
+.catalogue-info .btn{width:100%;min-height:42px}
+.world-detail{max-width:1120px}
+.world-back-button{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;margin-bottom:17px;border:1px solid #d9e7ec;border-radius:14px;background:#fff;color:#34536c;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(26,55,80,.06)}
+.world-back-button span{font-size:20px}
+.world-detail-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:250px;padding:30px 38px;border-radius:30px;overflow:hidden;box-shadow:0 18px 38px rgba(30,60,95,.11)}
+.world-detail-copy{position:relative;z-index:1;max-width:690px}
+.world-kicker{font-size:10px;font-weight:950;letter-spacing:.15em;color:#45677f}
+.world-detail-copy h1{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:12px 0 7px;color:#173554}
+.world-detail-copy h2{font-size:17px;margin:0 0 9px;color:#285b6e}
+.world-detail-copy p{max-width:600px;font-size:14px;line-height:1.7;color:#48677f}
+.world-detail-progress{display:flex;align-items:center;gap:15px;margin-top:17px;max-width:380px}
+.world-detail-progress>div:first-child{display:flex;flex-direction:column;white-space:nowrap}
+.world-detail-progress strong{font-size:21px;color:#163b58}
+.world-detail-progress span{font-size:10px;color:#637d91}
+.world-detail-progress .world-progress-track{height:10px}
+.world-detail-art{position:relative;display:grid;place-items:center;flex:0 0 230px;height:190px;border-radius:36px;background:rgba(255,255,255,.5);font-size:65px}
+.world-oli-mini{position:absolute;right:10px;bottom:7px;font-size:44px;filter:drop-shadow(0 7px 5px rgba(30,60,70,.12));animation:world-float 3s ease-in-out infinite}
+.world-detail-art i,.world-detail-art b{position:absolute;color:#ffbd54;font-style:normal}
+.world-detail-art i{top:16px;left:22px;font-size:30px}.world-detail-art b{right:28px;top:35px;font-size:22px}
+@keyframes world-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.world-level-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:28px 0 16px}
+.world-level-heading h2{font-size:26px;margin:3px 0;color:#193553}
+.world-level-heading p{font-size:13px;color:#698097;margin:0}
+.world-level-count{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:78px;min-height:70px;border-radius:20px;background:#fff;box-shadow:0 7px 20px rgba(30,60,90,.07)}
+.world-level-count strong{font-size:24px;color:#169e91}.world-level-count small{font-size:10px;color:#6e8295}
+.world-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.world-level-card{position:relative;display:flex;flex-direction:column;padding:20px;border:1px solid #e0eaf0;border-radius:24px;background:#fff;box-shadow:0 10px 25px rgba(36,64,100,.06);min-height:355px;transition:transform .2s,box-shadow .2s}
+.world-level-card:not(.level-locked):hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(36,64,100,.11)}
+.level-locked{background:#f5f7fa;border-style:dashed;opacity:.78}
+.level-suggested{border:2px solid #25bea3}
+.level-completed .level-number{background:#dff8ee;color:#07836f}
+.level-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.level-number{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:#eaf2ff;color:#315d91;font-weight:950}
+.level-status{font-size:10px;font-weight:900;color:#5f788c}
+.level-card-emoji{font-size:37px;margin:16px 0 5px}
+.world-level-card h3{font-size:20px;color:#193553;margin:2px 0}
+.level-subtitle{font-size:11px;font-weight:900;color:#1a9f91}
+.world-level-card>p{font-size:12px;line-height:1.6;color:#6b8093;min-height:58px;margin:9px 0 13px}
+.level-mini-games{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.level-mini-games span{padding:6px 8px;border-radius:99px;background:#f1f7fa;color:#4e687d;font-size:9px;font-weight:850}
+.level-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:15px 0 12px}
+.level-card-footer small{font-size:10px;color:#75889a}
+.suggested-level{padding:5px 8px;border-radius:99px;background:#e1faf2;color:#087e72;font-size:9px;font-weight:950}
+.level-play-button{width:100%;min-height:45px}
+.level-lock-note{padding:11px;border-radius:12px;background:#edf1f5;color:#6b7c8e;font-size:11px;font-weight:800;text-align:center}
+.world-oli-message{display:flex;align-items:center;gap:14px;margin-top:20px;padding:17px 20px;border-radius:20px;background:linear-gradient(110deg,#e8fbf5,#edf5ff)}
+.world-oli-message>span{font-size:34px}
+.world-oli-message strong{color:#1c4b63}.world-oli-message p{margin:4px 0 0;font-size:12px;color:#607a8e}
+.exercise-world-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;margin-bottom:14px;border-radius:17px;background:linear-gradient(100deg,#e8fbf5,#edf3ff)}
+.exercise-world-banner>span:first-child{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#fff;font-size:23px}
+.exercise-world-banner>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.exercise-world-banner small{font-size:10px;color:#658096}.exercise-world-banner strong{font-size:13px;color:#193e5c}
+.exercise-oli-badge{font-size:10px;color:#168e83;font-weight:900}
+.match-instructions{padding:12px 14px;margin:14px 0;border-radius:14px;background:#eefaf7;color:#3c6b68;font-size:12px;font-weight:800}
+.match-board{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.match-column{display:flex;flex-direction:column;gap:9px;min-width:0}
+.match-column-label{padding:7px 4px;font-size:10px;font-weight:950;letter-spacing:.06em;color:#698095}
+.match-card{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:11px 13px;border:2px solid #e2ebf1;border-radius:15px;background:#fff;color:#25435f;font-size:13px;font-weight:900;text-align:left;cursor:pointer;transition:transform .15s,border .15s,background .15s;overflow-wrap:anywhere}
+.match-card:hover:not(:disabled){transform:translateY(-2px);border-color:#71cdbb}
+.match-card.is-selected{border-color:#269f94;background:#e4fbf3;box-shadow:0 0 0 3px rgba(38,159,148,.1)}
+.match-card.is-matched{border-color:#bcebd9;background:#effbf5;color:#16836e}
+.match-card:disabled{cursor:default}
+.match-card b{color:#0c987d;font-size:17px}
+.match-progress{margin-top:10px;text-align:center;font-size:11px;font-weight:900;color:#1b9c8e}
+.result-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.result-action-grid .btn{min-height:47px}
+.reward-world-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}
+.reward-world-summary>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:15px;border-radius:17px;background:#fff;box-shadow:0 7px 20px rgba(30,60,90,.06)}
+.reward-world-summary strong{font-size:24px;color:#149b8e}.reward-world-summary span{font-size:11px;color:#6c8295}
+.reward-section-title{font-size:23px;color:#193553;margin-bottom:13px}
+.adventure-lower{align-items:stretch}
+@media(max-width:900px){
+ .world-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .world-map-grid,.world-catalogue-grid{grid-template-columns:1fr}
+ .world-detail-art{flex-basis:170px;height:155px;font-size:48px}
+}
+@media(max-width:620px){
+ .world-map-stop{min-height:112px;padding:13px;gap:10px;border-radius:19px}
+ .world-map-scene{flex-basis:60px;height:60px;font-size:27px;border-radius:17px}
+ .world-map-copy strong{font-size:14px}
+ .world-map-copy small{font-size:10px}
+ .world-recommend-tag{position:static;align-self:flex-start;margin-left:auto}
+ .world-map-arrow{display:none}
+ .world-detail-hero{padding:23px;min-height:0}
+ .world-detail-art{display:none}
+ .world-detail-copy h1{font-size:32px}
+ .world-level-heading{align-items:flex-start}
+ .world-level-heading h2{font-size:22px}
+ .world-level-grid{grid-template-columns:1fr}
+ .world-level-card{min-height:0}
+ .world-level-card>p{min-height:0}
+ .world-catalogue-card{align-items:flex-start;padding:14px;gap:12px}
+ .catalogue-scene{flex-basis:75px;min-height:80px;font-size:29px}
+ .catalogue-info h2{font-size:16px}
+ .match-board{gap:8px}
+ .match-card{min-height:53px;padding:9px;font-size:11px}
+ .match-column-label{font-size:9px}
+ .exercise-world-banner{flex-wrap:wrap}
+ .exercise-oli-badge{width:100%;padding-left:55px}
+ .result-action-grid{grid-template-columns:1fr}
+ .reward-world-summary{gap:7px}
+ .reward-world-summary>div{padding:11px 5px}
+ .reward-world-summary span{font-size:9px;text-align:center}
+}
+</style>
+
+
+<style id="lectoai-4-map-restoration">
+/* Keep the original illustrated map as the main way to enter a world. */
+.adventure-columns{grid-template-columns:minmax(0,1fr) 275px}
+.adventure-map{height:305px;display:block;padding:0}
+.map-trail{display:block}
+.map-stop{position:absolute;width:112px;min-height:122px;padding:0 4px;border:0;background:transparent;border-radius:0}
+.map-stop-1{left:8%;top:59%}.map-stop-2{left:22%;top:24%}.map-stop-3{left:36%;top:59%}.map-stop-4{left:50%;top:24%}.map-stop-5{left:64%;top:59%}.map-stop-6{left:78%;top:24%}.map-stop-7{left:92%;top:59%}
+.world-level-path-page .world-level-heading{margin-top:28px}
+.level-adventure-path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;min-height:290px;padding:12px 2% 4px;align-items:start}
+.level-path-line{position:absolute;inset:28px 0 auto;width:100%;height:180px;pointer-events:none}
+.level-path-stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.level-path-stop-1{padding-top:30px}
+.level-path-stop-2{padding-top:0}
+.level-path-stop-3{padding-top:30px}
+.level-gate{position:relative;display:grid;place-items:center;width:104px;height:104px;border:7px solid #fff;border-radius:34px;background:linear-gradient(145deg,#fff,#e5fbf3);box-shadow:0 9px 0 #b9e3d5,0 14px 25px rgba(31,76,83,.12);cursor:pointer;transition:transform .18s,box-shadow .18s}
+.level-gate:hover:not(:disabled){transform:translateY(-5px) rotate(-2deg);box-shadow:0 13px 0 #b9e3d5,0 18px 28px rgba(31,76,83,.14)}
+.level-gate:focus-visible{outline:3px solid #f4c24e;outline-offset:5px}
+.level-gate-icon{font-size:43px}
+.level-gate-number{position:absolute;right:-7px;top:-8px;display:grid;place-items:center;width:30px;height:30px;border:3px solid #fff;border-radius:50%;background:#ffe19a;color:#75551b;font-size:10px;font-weight:1000}
+.level-path-stop-2 .level-gate{background:linear-gradient(145deg,#fff,#eeeaff);box-shadow:0 9px 0 #d6cef0,0 14px 25px rgba(61,54,114,.1)}
+.level-path-stop-3 .level-gate{background:linear-gradient(145deg,#fff,#fff3d8);box-shadow:0 9px 0 #f0dfaa,0 14px 25px rgba(117,88,26,.1)}
+.level-path-stop.is-suggested .level-gate{border-color:#ffd25c;animation:map-pulse 2.4s infinite}
+.level-path-stop.is-completed .level-gate{border-color:#bcebd9}
+.level-path-stop.is-locked .level-gate{background:linear-gradient(145deg,#f4f6f8,#e9edf1);box-shadow:0 8px 0 #d4dce2,0 12px 20px rgba(40,60,80,.07);cursor:not-allowed;opacity:.8}
+.level-path-stop.is-locked .level-gate-icon{font-size:32px;filter:grayscale(.5)}
+.level-gate-copy{display:flex;flex-direction:column;align-items:center;max-width:230px;margin-top:18px}
+.level-gate-copy strong{font-size:16px;color:#193553}
+.level-gate-copy>span{font-size:11px;font-weight:950;color:#159b8e;margin-top:3px}
+.level-gate-copy small{font-size:10px;color:#71859a;margin-top:5px}
+.level-gate-copy p{font-size:11px;line-height:1.45;color:#6b8093;margin:7px 0 0}
+.level-gate-copy em{font-size:10px;font-style:normal;font-weight:900;color:#0b927e;margin-top:6px}
+.level-path-recommend{position:absolute;top:-2px;z-index:2;padding:5px 9px;border-radius:99px;background:#ffcf58;color:#775417;font-size:9px;font-weight:1000;box-shadow:0 4px 8px rgba(140,103,23,.12)}
+@media(max-width:820px){
+ .adventure-columns{grid-template-columns:1fr}
+ .adventure-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .adventure-oli-tip{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .adventure-map{height:630px;display:block;position:relative;padding:0;margin:8px 0}
+ .adventure-map:before{content:"";position:absolute;left:50%;top:4%;height:92%;border-left:5px dashed #91d9c4;transform:translateX(-50%);opacity:.8}
+ .map-trail{display:none}
+ .map-stop{position:absolute;left:auto;top:auto;width:116px;min-height:110px;padding:3px 2px;transform:translate(-50%,-50%);border:0;border-radius:0;background:transparent}
+ .map-stop:hover{transform:translate(-50%,-54%) scale(1.04)}
+ .adventure-map .map-stop-1{left:20%;top:8%}
+ .adventure-map .map-stop-2{left:80%;top:21%}
+ .adventure-map .map-stop-3{left:20%;top:34%}
+ .adventure-map .map-stop-4{left:80%;top:47%}
+ .adventure-map .map-stop-5{left:20%;top:60%}
+ .adventure-map .map-stop-6{left:80%;top:73%}
+ .adventure-map .map-stop-7{left:50%;top:87%}
+ .map-stop-orb{width:57px;height:57px}
+ .map-stop strong{font-size:9px;margin-top:7px}
+ .map-stop small{font-size:7px}
+ .map-stop-progress{width:60px}
+ .map-rec-tag{top:-9px}
+ .level-adventure-path{display:flex;flex-direction:column;gap:0;min-height:0;padding:5px 0 5px 13px}
+ .level-path-line{display:none}
+ .level-adventure-path:before{content:"";position:absolute;left:65px;top:48px;bottom:50px;border-left:5px dashed #91d7c1}
+ .level-path-stop,.level-path-stop-1,.level-path-stop-2,.level-path-stop-3{display:grid;grid-template-columns:105px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:15px 0}
+ .level-gate{width:88px;height:88px;border-radius:28px}
+ .level-gate-icon{font-size:36px}
+ .level-gate-copy{align-items:flex-start;margin-top:0;max-width:none}
+ .level-gate-copy strong{font-size:15px}
+ .level-gate-copy p{margin-top:4px}
+ .level-path-recommend{left:10px;top:-1px}
+ .world-level-heading{align-items:flex-start}
+ .world-level-heading h2{font-size:22px}
+ .world-detail-hero{padding:22px}
+ .world-detail-art{display:none}
+ .adventure-side{grid-template-columns:1fr}
+ .adventure-oli-tip{grid-column:auto}
+}
+</style>
+
+<style id="notices-41">
+.notice-nav{position:relative}.notice-nav #noticeCount:not([hidden]){background:#eac45e;color:#292d42;border-radius:99px;padding:3px 6px;font-size:10px;margin-left:3px}.notice-dashboard-button{color:#203953;background:#fff;border:0;border-radius:15px;padding:15px;font-weight:900;white-space:nowrap}.notice-hero{display:flex;justify-content:space-between;align-items:center;padding:24px 30px;border-radius:24px;background:linear-gradient(120deg,#e2faf2,#e8e8ff);margin-bottom:20px}.notice-hero h1{font-size:34px;margin:5px 0}.notice-hero p{margin:0}.notice-hero-icon{font-size:48px}.notice-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:18px;align-items:start}.notice-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.notice-heading p{font-size:12px;margin:4px 0}.notice-item{display:flex;gap:13px;border:1px solid #e2eaf1;border-radius:16px;padding:15px;margin:10px 0;background:#fff}.notice-item.unread{background:#f0fbf7;border-left:4px solid #1ba98d}.notice-icon{display:grid;place-items:center;background:#e9f3fb;border-radius:12px;width:44px;height:44px;flex-shrink:0;font-size:23px}.notice-content{flex:1;min-width:0}.notice-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.notice-new{font-size:10px;background:#d2f3e4;color:#126e59;border-radius:99px;padding:3px 8px}.notice-content p{font-size:13px;line-height:1.5;margin:6px 0}.notice-content small{font-size:10px;color:#65768d}.notice-read{display:block;background:none;border:0;color:#087e72;font-weight:800;padding:8px 0 0;font-size:12px}.notice-empty{text-align:center;padding:40px 12px}.notice-empty span{font-size:44px}.notice-pref{padding:16px 0;border-top:1px solid #e1e9f0;margin-top:15px}.notice-pref h3{font-size:17px;margin:0 0 12px}.notice-check{display:flex;align-items:center;gap:10px;font-size:13px;margin:12px 0;cursor:pointer}.notice-check input{width:18px;height:18px;accent-color:#139b88;flex-shrink:0}.notice-days{display:flex;align-items:center;gap:8px;padding-left:28px;font-size:12px}.notice-days select{width:auto;padding:6px 12px}.notice-email{padding-top:10px;border-top:1px solid #e5ecf3}.notice-smtp{padding:12px;border-radius:12px;background:#fff4db;color:#775519;font-size:12px}.notice-smtp.ready{background:#e1f6ee;color:#196a53}.notice-save-status{font-size:12px;color:#246353;margin:7px 0}.notice-pref .btn{min-height:42px;width:100%}@media(max-width:800px){.notice-layout{grid-template-columns:1fr}.notice-hero{padding:18px}.notice-dashboard-button{white-space:normal;min-width:100px}.notice-heading{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <button class="brand" onclick="goHome()" aria-label="Ir al inicio"><span class="brand-mark">🦉</span><span><span class="brand-name">LECTOAI</span><span class="brand-tag">Aprender hoy, más posibilidades mañana</span></span></button>
+ <div class="top-actions"><nav class="navlinks" id="navlinks"></nav><span class="user-chip hidden" id="userChip"><span class="user-dot">🌟</span><span id="userName"></span></span><button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">☰</button></div>
+</header>
+<main id="app"><section class="loading"><div><div class="spinner"></div><strong>Preparando LECTOAI…</strong></div></section></main>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+const state={user:null,child:null,children:[],activeChildId:null,dashboard:null,editingChildId:null,role:'guest',view:'welcome',skills:[],levels:{basic:'Básico',intermediate:'Intermedio',advanced:'Avanzado'},csrfToken:null,currentSkill:null,currentLevel:'basic',currentWorldId:'letters',activitySessionId:null,questions:[],qIndex:0,feedback:null,selected:null,orderSelection:[],matchMap:{},matchLeftSelected:null,hintMessage:null,result:null,accessPrefs:{font:'medium',spacing:'normal',highlight:true,calm:false,motion:false},oliMessage:'¡Hola! Soy Oli. Estoy aquí para acompañarte.'};
+const GRADE_OPTIONS=['1ro de primaria','2do de primaria','3ro de primaria','4to de primaria','5to de primaria','6to de primaria'];let toastTimer=null;
+const WORLD_META={
+ letters:{title:'Bosque de las Letras',tagline:'Descubre las formas de las letras',story:'Oli encontró un bosque lleno de letras escondidas. Ayúdalo a reconocerlas, compararlas y encontrar sus sonidos.',color:'mint',scene:'🌳🔤'},
+ sounds:{title:'Valle de los Sonidos',tagline:'Escucha, reconoce y conecta',story:'En este valle las palabras tienen sonidos especiales. Escucha con atención y encuentra cómo empiezan y terminan.',color:'blue',scene:'🎵🔊'},
+ phonology:{title:'Cueva de los Ecos',tagline:'Descubre rimas y sonidos de las palabras',story:'Las palabras esconden rimas, sonidos y palmadas. Explora cada pista y descubre cómo se forman.',color:'violet',scene:'🪨👂'},
+ syllables:{title:'Isla de las Sílabas',tagline:'Separa y construye palabras',story:'En esta isla las sílabas son piezas de un rompecabezas. Júntalas para formar palabras increíbles.',color:'coral',scene:'🏝️🧩'},
+ words:{title:'Montaña de las Palabras',tagline:'Conoce palabras y sus significados',story:'Sube la montaña relacionando palabras, imágenes, significados y familias de palabras.',color:'gold',scene:'⛰️📚'},
+ reading:{title:'Puente de la Lectura',tagline:'Lee, comprende y descubre historias',story:'Cruza el puente leyendo pequeñas historias. Busca personajes, acciones y pistas para comprender cada texto.',color:'sky',scene:'🌉📖'},
+ writing:{title:'Ciudad de la Escritura',tagline:'Construye palabras y escribe mejor',story:'La ciudad necesita constructores de palabras. Completa, ordena y escribe para ayudar a Oli.',color:'rose',scene:'🏙️✏️'}
+};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),2600)}
+function celebrate(){
+ if(state.accessPrefs?.motion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ const layer=document.createElement('div');layer.className='celebration-layer';layer.setAttribute('aria-hidden','true');
+ const colors=['#20c5a7','#ffc95c','#ff826f','#8876f4','#6b9df8','#9be6c9'];
+ for(let i=0;i<28;i++){const bit=document.createElement('i');bit.className='confetti-bit';bit.style.setProperty('--x',(8+Math.random()*84)+'vw');bit.style.setProperty('--dx',((Math.random()-.5)*220)+'px');bit.style.setProperty('--delay',(Math.random()*.22)+'s');bit.style.setProperty('--color',colors[i%colors.length]);bit.style.setProperty('--spin',(Math.random()*720-360)+'deg');layer.appendChild(bit)}
+ document.body.appendChild(layer);setTimeout(()=>layer.remove(),1500);
+}
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}function closeMenu(){document.getElementById('navlinks').classList.remove('open')}
+async function api(path,options={}){const method=(options.method||'GET').toUpperCase(),headers={'Accept':'application/json',...(options.headers||{})};if(!['GET','HEAD'].includes(method)){headers['Content-Type']='application/json';headers['X-CSRF-Token']=state.csrfToken||''}const response=await fetch(path,{...options,method,headers,credentials:'same-origin',body:options.body&&typeof options.body!=='string'?JSON.stringify(options.body):options.body});let payload={};try{payload=await response.json()}catch(e){}if(!response.ok){const err=new Error(payload?.error?.message||'No se pudo completar la solicitud.');err.status=response.status;err.code=payload?.error?.code;throw err}if(payload.csrfToken)state.csrfToken=payload.csrfToken;return payload}
+async function init(){try{const c=await fetch('/api/csrf',{credentials:'same-origin'}).then(r=>r.json());state.csrfToken=c.csrfToken;const me=await api('/api/me');const catalog=await api('/api/activities');state.skills=catalog.skills||[];state.levels=catalog.levels||state.levels;if(me.authenticated&&me.role==='student'){state.role='student';state.child={id:me.child.id,name:me.child.name,age:me.child.age,grade:me.child.grade};loadPrefs();await refreshDashboard();state.view='student'}else if(me.authenticated&&me.role==='parent'){state.role='parent';state.user=me.user;state.children=me.children||[];state.activeChildId=me.activeChildId||null;if(state.activeChildId){try{state.dashboard=await api('/api/dashboard')}catch(e){state.activeChildId=null}}state.view='parent'}else state.view='welcome'}catch(e){console.error(e);state.view='offline'}applyPrefs();render();if(state.role==='parent')loadNotices(false)}
+function go(view){if(view!=='children')state.editingChildId=null;state.view=view;state.feedback=null;state.selected=null;state.orderSelection=[];render();window.scrollTo({top:0,behavior:'smooth'});closeMenu();if(state.role==='parent'&&view!=='notifications')loadNotices(false)}
+function goHome(){if(state.role==='student')go('student');else if(state.role==='parent')go('parent');else go('welcome')}
+function nav(){document.body.dataset.portal=state.role;document.body.dataset.view=state.view;const el=document.getElementById('navlinks');let items=[];if(state.role==='student')items=[['student','Mi espacio'],['activities','Actividades'],['rewards','Mis logros'],['accessibility','Modo de lectura']];else if(state.role==='parent')items=[['parent','Panel familiar'],['children','Estudiantes'],['reports','Reportes']];if(items.length){el.innerHTML=items.map(([v,l])=>`<button class="${(state.view===v||(v==='activities'&&state.view==='world'))?'active':''}" onclick="go('${v}')">${l}</button>`).join('')+(state.role==='parent'?`<button class="notice-nav ${state.view==='notifications'?'active':''}" onclick="openNotices()">🔔 Avisos <span id="noticeCount" hidden></span></button>`:'')+`<button onclick="logout()">Cerrar sesión</button>`;document.getElementById('userChip').classList.remove('hidden');document.getElementById('userName').textContent=state.role==='student'?state.child?.name:state.user?.guardianName}else{el.innerHTML=`<button onclick="go('parentLogin')">Familia</button><button onclick="go('studentLogin')">Estudiante</button>`;document.getElementById('userChip').classList.add('hidden')}}
+function render(){nav();const views={welcome:welcomeView,parentLogin:parentLoginView,parentRegister:parentRegisterView,studentLogin:studentLoginView,parent:parentView,children:childrenView,reports:reportsView,notifications:notificationsView,student:studentView,activities:activitiesView,world:worldView,exercise:exerciseView,result:resultView,rewards:rewardsView,accessibility:accessibilityView,offline:offlineView};document.getElementById('app').innerHTML=(views[state.view]||welcomeView)();updateNoticeBadge();}
+function offlineView(){return `<section class="auth-card card"><div class="result-emoji">🛠️</div><h1 style="font-size:30px">No se pudo conectar con LECTOAI</h1><p>Verifica que el servidor esté iniciado y vuelve a cargar.</p><button class="btn btn-primary" onclick="location.reload()">Reintentar</button></section>`}
+function welcomeView(){return `
+<section class="page launch-page">
+ <div class="launch-shell">
+  <div class="launch-topline">
+   <div class="launch-kicker"><span class="launch-kicker-star">✦</span> UN MUNDO PARA DESCUBRIR PALABRAS</div>
+   <div class="launch-top-note"><span class="online-dot"></span> Aprendizaje a tu ritmo <b>·</b> Acompañamiento familiar</div>
+  </div>
+  <div class="launch-grid">
+   <div class="launch-hero">
+    <div class="launch-copy">
+     <span class="launch-overline">¡HOLA, EXPLORADOR!</span>
+     <h1>Leer puede ser<br><span>tu próxima aventura.</span></h1>
+     <p>Juega con letras, descubre sílabas y celebra cada logro. Oli estará contigo en cada paso.</p>
+     <div class="launch-perks"><span>⭐ Retos divertidos</span><span>🎧 Escucha y practica</span><span>🌈 A tu propio ritmo</span></div>
+     <div class="launch-numbers">
+      <div><strong>7</strong><span>áreas para<br>explorar</span></div><i></i>
+      <div><strong>3</strong><span>niveles para<br>avanzar</span></div><i></i>
+      <div><strong>∞</strong><span>formas de<br>aprender</span></div>
+     </div>
+    </div>
+    <div class="launch-art">
+     <div class="launch-sun"></div>
+     <div class="launch-orbit orbit-back"></div>
+     <div class="launch-orbit orbit-front"></div>
+     <div class="launch-owl-wrap">
+      <svg class="launch-owl" viewBox="0 0 360 360" role="img" aria-label="Oli, el búho de LECTOAI">
+       <defs>
+        <linearGradient id="oli-feather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f4d8"/><stop offset=".52" stop-color="#42cfb5"/><stop offset="1" stop-color="#15928e"/></linearGradient>
+        <linearGradient id="oli-wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56ddc3"/><stop offset="1" stop-color="#168f91"/></linearGradient>
+        <linearGradient id="oli-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffef8"/><stop offset="1" stop-color="#ffe8bf"/></linearGradient>
+        <filter id="oli-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#153a56" flood-opacity=".22"/></filter>
+       </defs>
+       <ellipse cx="180" cy="320" rx="94" ry="15" fill="#143d58" opacity=".16"/>
+       <g filter="url(#oli-shadow)">
+        <path d="M104 112 79 51q-5-15 11-9l58 39M256 112l25-61q5-15-11-9l-58 39" fill="#229e99" stroke="#117f83" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M91 145C91 85 128 50 180 50s89 35 89 95v101c0 48-38 79-89 79s-89-31-89-79Z" fill="url(#oli-feather)" stroke="#117f83" stroke-width="7"/>
+        <path d="M107 181c-30 1-49 25-45 56 4 26 22 42 49 42l17-29M253 181c30 1 49 25 45 56-4 26-22 42-49 42l-17-29" fill="url(#oli-wing)" stroke="#117f83" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M119 220c4-31 28-51 61-51s57 20 61 51v39c0 36-25 56-61 56s-61-20-61-56Z" fill="url(#oli-belly)"/>
+        <path d="M128 249q16-13 32 0t32 0 32 0M128 270q16-13 32 0t32 0 32 0" fill="none" stroke="#f2d6a4" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+        <ellipse cx="143" cy="142" rx="38" ry="43" fill="#fffdf8"/><ellipse cx="217" cy="142" rx="38" ry="43" fill="#fffdf8"/>
+        <ellipse cx="151" cy="145" rx="17" ry="22" fill="#243b5b"/><ellipse cx="209" cy="145" rx="17" ry="22" fill="#243b5b"/>
+        <circle cx="157" cy="137" r="6" fill="#fff"/><circle cx="215" cy="137" r="6" fill="#fff"/>
+        <path d="M165 177q15 15 30 0l-15 28Z" fill="#ffb56d" stroke="#e98558" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="111" cy="180" r="10" fill="#ff9c91" opacity=".8"/><circle cx="249" cy="180" r="10" fill="#ff9c91" opacity=".8"/>
+        <path d="M148 304q-10 18-25 16M212 304q10 18 25 16" fill="none" stroke="#ffb45e" stroke-width="9" stroke-linecap="round"/>
+       </g>
+       <path d="M77 103l-13-14m222 14 13-14" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+      </svg>
+     </div>
+     <div class="launch-bubble bubble-abc"><b>ABC</b><small>¡Vamos a jugar!</small></div>
+     <div class="launch-bubble bubble-star"><span>⭐</span><b>+10</b><small>puntos</small></div>
+     <span class="launch-spark ls-one">✦</span><span class="launch-spark ls-two">★</span><span class="launch-spark ls-three">✧</span>
+    </div>
+   </div>
+   <div class="launch-gate">
+    <div class="gate-heading"><span>ELIGE TU CAMINO</span><h2>¿Quién va a entrar?</h2><p>Dos espacios, una misma aventura de aprendizaje.</p></div>
+    <button class="gate-choice gate-kids" onclick="go('studentLogin')" aria-label="Entrar como estudiante a LECTOAI KIDS">
+     <span class="gate-icon">🦉</span>
+     <span class="gate-text"><small>LECTOAI KIDS</small><strong>¡Quiero aprender!</strong><em>Juegos, retos, estrellas y logros.</em></span>
+     <span class="gate-arrow">→</span>
+    </button>
+    <button class="gate-choice gate-family" onclick="go('parentLogin')" aria-label="Entrar como padre o tutor a LECTOAI FAMILIA">
+     <span class="gate-icon">👨‍👩‍👧</span>
+     <span class="gate-text"><small>LECTOAI FAMILIA</small><strong>Entrar como adulto</strong><em>Seguimiento, progreso y reportes.</em></span>
+     <span class="gate-arrow">→</span>
+    </button>
+    <div class="gate-trust"><span>🔒</span><div><strong>Un espacio para cada usuario</strong><small>La información familiar permanece privada.</small></div></div>
+    <div class="gate-help">¿Eres estudiante? Solo necesitas escribir tu nombre. 💚</div>
+   </div>
+  </div>
+  <div class="launch-bottom">
+   <div class="launch-bottom-title"><span>✨</span> EXPLORA LAS 7 AVENTURAS</div>
+   <div class="launch-skill-list"><span>🔤 Letras</span><span>🔊 Sonidos</span><span>👂 Fonología</span><span>🧩 Sílabas</span><span>🧠 Palabras</span><span>📖 Lectura</span><span>✏️ Escritura</span></div>
+   <div class="launch-disclaimer">Apoyo educativo complementario · No diagnostica ni sustituye la orientación profesional.</div>
+  </div>
+ </div>
+</section>`}
+
+function parentLoginView(){return `<section class="page auth-card card"><span class="eyebrow">🔐 LECTOAI FAMILIA</span><h1 style="font-size:34px">Bienvenido/a</h1><p>Ingresa con la cuenta del adulto responsable para administrar los perfiles y revisar el seguimiento.</p><form class="form-stack" onsubmit="parentLogin(event)"><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="email" placeholder="nombre@correo.com"></div><div class="field"><label for="password">Contraseña</label><input id="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña"></div><div id="formError"></div><button class="btn btn-dark" type="submit">Ingresar al panel familiar →</button></form><p class="small" style="margin-top:17px">¿No tienes cuenta? <a href="#" onclick="go('parentRegister');return false" style="color:var(--teal-dark);font-weight:850">Crear cuenta de adulto</a></p><button class="btn btn-white btn-small" onclick="go('welcome')">← Volver al inicio</button></section>`}
+function parentRegisterView(){return `<section class="page auth-card card"><span class="eyebrow">🌱 Cuenta familiar</span><h1 style="font-size:33px">Crear cuenta de adulto</h1><p>El padre, madre o tutor administra desde aquí los perfiles y avances.</p><form class="form-stack" onsubmit="parentRegister(event)"><div class="field"><label for="guardian">Nombre del adulto responsable</label><input id="guardian" required minlength="2" maxlength="60" autocomplete="name" placeholder="Ej. María Pérez"></div><div class="field"><label for="email">Correo electrónico</label><input id="email" type="email" required autocomplete="email" placeholder="nombre@correo.com"></div><div class="field"><label for="password">Contraseña (mínimo 10 caracteres)</label><input id="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" placeholder="Crea una contraseña segura"></div><div class="field"><label for="password2">Confirmar contraseña</label><input id="password2" type="password" required minlength="10" maxlength="128" placeholder="Repite la contraseña"></div><div id="formError"></div><button class="btn btn-primary" type="submit">Crear cuenta →</button></form><div class="auth-note" style="margin-top:15px">Para la demostración utiliza datos de prueba. Antes de usarlo con menores reales se requiere consentimiento informado, política de privacidad y medidas de protección adecuadas.</div><p class="small" style="margin-top:15px">¿Ya tienes cuenta? <a href="#" onclick="go('parentLogin');return false" style="color:var(--teal-dark);font-weight:850">Iniciar sesión</a></p></section>`}
+function studentLoginView(){return `
+<section class="page student-entry-page">
+ <div class="student-entry-card">
+  <button class="entry-back entry-back-labeled" type="button" onclick="go('welcome')" aria-label="Volver al inicio"><span aria-hidden="true">←</span> Volver al inicio</button>
+  <div class="entry-mascot">🦉<span>✦</span></div>
+  <span class="entry-kicker">LECTOAI KIDS · TU ESPACIO</span>
+  <h1>¡Hola, explorador!</h1>
+  <p>Escribe tu nombre para continuar con Oli.</p>
+  <form class="student-name-form" onsubmit="studentLogin(event)">
+   <label for="studentName">¿Cómo te llamas?</label>
+   <input id="studentName" name="name" required minlength="2" maxlength="40" autocomplete="given-name" placeholder="Escribe tu nombre" autofocus>
+   <div id="formError"></div>
+   <button class="student-enter-btn" type="submit"><span>¡Vamos a jugar!</span><b>→</b></button>
+  </form>
+  <div class="entry-hint"><span>💡</span> Escribe tu nombre tal como lo registró tu familia. No necesitas PIN ni código.</div>
+  <div class="entry-footer"><span>🌈</span> Cada pequeño paso cuenta.</div>
+ </div>
+</section>`}
+
+function showFormError(msg,success=false){const el=document.getElementById('formError');if(el)el.innerHTML=`<div class="${success?'form-success':'form-error'}">${esc(msg)}</div>`}
+async function parentLogin(e){e.preventDefault();const btn=e.submitter;btn.disabled=true;try{const r=await api('/api/auth/login',{method:'POST',body:{email:document.getElementById('email').value.trim(),password:document.getElementById('password').value}});state.user=r.user;state.children=r.children||[];state.role='parent';state.child=null;state.activeChildId=null;state.dashboard=null;go('parent');toast('Bienvenido/a a LECTOAI FAMILIA')}catch(err){showFormError(err.message)}finally{btn.disabled=false}}
+async function parentRegister(e){e.preventDefault();const password=document.getElementById('password').value;if(password!==document.getElementById('password2').value){showFormError('Las contraseñas no coinciden.');return}const btn=e.submitter;btn.disabled=true;try{const r=await api('/api/auth/register',{method:'POST',body:{guardianName:document.getElementById('guardian').value.trim(),email:document.getElementById('email').value.trim(),password}});state.user=r.user;state.children=[];state.role='parent';state.activeChildId=null;go('children');toast('Cuenta creada. Ahora registra al estudiante.')}catch(err){showFormError(err.message)}finally{btn.disabled=false}}
+async function studentLogin(e){
+ e.preventDefault();
+ const btn=e.submitter;
+ const name=document.getElementById('studentName').value.trim().replace(/\s+/g,' ');
+ btn.disabled=true;
+ try{
+  const r=await api('/api/student/login',{method:'POST',body:{name}});
+  state.role='student';state.child=r.child;state.user=null;state.children=[];state.activeChildId=null;
+  loadPrefs();await refreshDashboard();go('student');toast('¡Hola '+state.child.name+'! Oli te estaba esperando.');
+ }catch(err){showFormError(err.message)}
+ finally{btn.disabled=false}
+}
+
+async function logout(){noticeData=null;noticeOwner=null;noticeError='';try{await api('/api/auth/logout',{method:'POST',body:{}})}catch(e){}try{const c=await fetch('/api/csrf',{credentials:'same-origin'}).then(r=>r.json());state.csrfToken=c.csrfToken}catch(e){}state.user=null;state.child=null;state.children=[];state.activeChildId=null;state.dashboard=null;state.role='guest';state.view='welcome';state.activitySessionId=null;state.accessPrefs={font:'medium',spacing:'normal',highlight:true,calm:false,motion:false};applyPrefs();render();toast('Sesión cerrada correctamente.')}
+function childForm(){
+ const editing=state.children.find(c=>c.id===state.editingChildId);
+ const submitHandler=editing?`updateChild(event,${editing.id})`:'createChild(event)';
+ const title=editing?'Editar perfil del estudiante':'Registrar estudiante';
+ const submitLabel=editing?'Guardar cambios':'Guardar perfil →';
+ return `<div class="card card-pad family-form-card ${editing?'is-editing':''}">
+  <div class="child-form-toolbar">
+   <button class="form-back-link" type="button" onclick="go('parent')"><span aria-hidden="true">←</span> Volver al panel familiar</button>
+   ${editing?`<button class="form-cancel-link" type="button" onclick="cancelEditChild()">Cancelar edición</button>`:''}
+  </div>
+  <span class="eyebrow">${editing?'✏️ Editar información':'✨ Nuevo perfil'}</span>
+  <h2 style="margin-top:12px">${title}</h2>
+  <p class="small">${editing?'Actualiza los datos del estudiante. Sus actividades y reportes se conservarán.':'Crea el perfil una sola vez. Después, el niño podrá entrar escribiendo su nombre, sin PIN ni códigos.'}</p>
+  <form class="form-grid" onsubmit="${submitHandler}">
+   <div class="field full"><label for="childName">Nombre único del estudiante</label><input id="childName" required minlength="2" maxlength="40" value="${editing?esc(editing.name):''}" placeholder="Ej. Sofi Pérez" autocomplete="off"></div>
+   <div class="field"><label for="childAge">Edad</label><select id="childAge">${[6,7,8,9,10,11,12].map(n=>`<option value="${n}" ${n===(editing?.age||8)?'selected':''}>${n} años</option>`).join('')}</select></div>
+   <div class="field"><label for="childGrade">Curso</label><select id="childGrade">${GRADE_OPTIONS.map(g=>`<option ${g===(editing?.grade||'3ro de primaria')?'selected':''}>${g}</option>`).join('')}</select></div>
+   <div class="auth-note full">Cada estudiante debe tener un nombre diferente en LECTOAI. Si el nombre ya está registrado, agrega un apellido o un apodo. La comparación ignora mayúsculas, tildes y espacios repetidos.</div>
+   ${editing?'':`<label class="check-row full"><input id="guardianConsent" type="checkbox" required><span>Confirmo que soy el adulto responsable y autorizo la creación de este perfil para una demostración académica.</span></label>`}
+   <div id="childError" class="full"></div>
+   <div class="full"><button class="btn btn-primary child-save-btn" type="submit">${submitLabel}</button></div>
+  </form>
+ </div>`;
+}
+
+async function createChild(e){
+ e.preventDefault();const btn=e.submitter;if(btn)btn.disabled=true;
+ try{
+  const r=await api('/api/children',{method:'POST',body:{
+   name:document.getElementById('childName').value.trim(),
+   age:document.getElementById('childAge').value,
+   grade:document.getElementById('childGrade').value,
+   guardianConsent:document.getElementById('guardianConsent').checked
+  }});
+  state.children=r.children;state.activeChildId=r.child.id;state.editingChildId=null;
+  await api('/api/children/select',{method:'POST',body:{childId:r.child.id}});
+  state.dashboard=await api('/api/dashboard');go('parent');
+  toast('Perfil creado. El estudiante ya puede entrar escribiendo su nombre.');
+ }catch(err){const el=document.getElementById('childError');if(el)el.innerHTML=`<div class="form-error">${esc(err.message)}</div>`}
+ finally{if(btn)btn.disabled=false}
+}
+
+async function updateChild(e,id){
+ e.preventDefault();const btn=e.submitter;if(btn)btn.disabled=true;
+ try{
+  const r=await api(`/api/children/${id}/update`,{method:'POST',body:{
+   name:document.getElementById('childName').value.trim(),
+   age:document.getElementById('childAge').value,
+   grade:document.getElementById('childGrade').value
+  }});
+  state.children=r.children;state.editingChildId=null;
+  if(state.activeChildId===id){try{state.dashboard=await api('/api/dashboard')}catch(err){state.dashboard=null}}
+  go('children');toast('Perfil actualizado. El seguimiento se conservó.');
+ }catch(err){const el=document.getElementById('childError');if(el)el.innerHTML=`<div class="form-error">${esc(err.message)}</div>`}
+ finally{if(btn)btn.disabled=false}
+}
+
+function editChildProfile(id){state.editingChildId=id;go('children')}
+function cancelEditChild(){state.editingChildId=null;go('children')}
+function openNewChildForm(){state.editingChildId=null;go('children')}
+
+async function deleteChildProfile(id){
+ const child=state.children.find(c=>c.id===id);if(!child)return;
+ const accepted=window.confirm(`¿Eliminar el perfil de ${child.name}? También se borrarán permanentemente sus actividades, resultados e historial de reportes. Esta acción no se puede deshacer.`);
+ if(!accepted)return;
+ try{
+  const r=await api(`/api/children/${id}/delete`,{method:'POST',body:{}});
+  state.children=r.children||[];
+  if(state.activeChildId===id){state.activeChildId=null;state.dashboard=null}
+  if(state.editingChildId===id)state.editingChildId=null;
+  go(state.view==='children'?'children':'parent');
+  toast(`Se eliminó el perfil de ${child.name}.`);
+ }catch(err){toast(err.message)}
+}
+
+async function selectChild(id){try{await api('/api/children/select',{method:'POST',body:{childId:id}});state.activeChildId=id;state.dashboard=await api('/api/dashboard');go('parent')}catch(e){toast(e.message)}}
+async function clearSelectedChild(){try{await api('/api/children/clear',{method:'POST',body:{}});state.activeChildId=null;state.dashboard=null;go('parent')}catch(e){toast(e.message)}}
+async function refreshDashboard(){if(state.role==='student')state.dashboard=await api('/api/student/dashboard');else if(state.role==='parent'&&state.activeChildId)state.dashboard=await api('/api/dashboard');return state.dashboard}
+function normalizeChildName(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function duplicateChildNames(){
+ const counts=new Map(),display=new Map();
+ state.children.forEach(c=>{const key=normalizeChildName(c.name);counts.set(key,(counts.get(key)||0)+1);if(!display.has(key))display.set(key,c.name)});
+ return [...counts.entries()].filter(([key,count])=>count>1).map(([key])=>display.get(key));
+}
+function parentView(){
+ const selected=state.children.find(c=>c.id===state.activeChildId),d=state.dashboard;
+ const duplicates=duplicateChildNames();
+ return `<section class="page family-dashboard">
+  <div class="family-welcome-banner"><div><span class="family-kicker">LECTOAI FAMILIA · ESPACIO PRIVADO <span class="version-tag">VERSIÓN 4.1</span></span><h1>Hola, ${esc(state.user?.guardianName||'familia')} 👋</h1><p>Un lugar para acompañar cada avance de aprendizaje.</p></div><button type="button" class="notice-dashboard-button" onclick="openNotices()">🔔 Ver notificaciones <span>→</span></button></div>
+  ${duplicates.length?`<div class="duplicate-profile-warning"><strong>⚠️ Hay nombres repetidos en perfiles anteriores: ${duplicates.map(esc).join(', ')}.</strong><span>Para diferenciarlos, edita uno y agrega un apellido o apodo. No se eliminan automáticamente para proteger el historial de cada estudiante.</span></div>`:''}
+  <div class="section-head"><div><h2>Perfiles de estudiantes</h2><p>Elige a quién deseas acompañar hoy.</p></div><button class="btn btn-primary btn-small" onclick="openNewChildForm()">＋ Agregar estudiante</button></div>
+  ${state.children.length?`<div class="children-grid">${state.children.map(c=>`<div class="card child-card"><div class="child-avatar">🧒</div><div class="child-info"><h3>${esc(c.name)}</h3><div class="small muted">${c.age} años · ${esc(c.grade)}</div><div class="child-access-note">✓ Acceso sencillo por nombre</div></div><div class="child-actions profile-actions"><button class="btn btn-soft btn-small" onclick="selectChild(${c.id})">Ver seguimiento</button><button class="btn btn-white btn-small" onclick="editChildProfile(${c.id})">✏️ Editar</button><button class="btn btn-danger-outline btn-small" onclick="deleteChildProfile(${c.id})">🗑 Eliminar</button></div></div>`).join('')}</div>`:`<div class="empty family-empty"><span>🌼</span><h3>Aún no hay estudiantes</h3><p>Registra el primer perfil para comenzar el seguimiento.</p><button class="btn btn-primary btn-small" onclick="go('children')">Crear perfil</button></div>`}
+  ${selected&&d?parentSummary(selected,d):`<div class="card family-empty family-empty-wide"><span>📊</span><h2>El progreso aparecerá aquí</h2><p>Selecciona un estudiante para ver sus actividades, resultados y recomendaciones.</p></div>`}
+  <p class="footer-note">Los datos resumen actividades realizadas en LECTOAI y no constituyen un diagnóstico clínico.</p>
+ </section>`;
+}
+
+function parentSummary(child,d){const rec=d.recommendation;return `<div class="section-head"><div><h2>Resumen de ${esc(child.name)}</h2><p>${child.age} años · ${esc(child.grade)}</p></div><button class="btn btn-white btn-small" onclick="clearSelectedChild()">Quitar selección</button></div><div class="stats-grid">${statCard('📚','Sesiones',d.sessions,'Actividades completadas')}${statCard('🎯','Aciertos',d.overallAccuracy+'%','Respuestas correctas')}${statCard('⭐','Puntos',d.points,'Participación')}${statCard('💡','Pistas usadas',d.skills.reduce((a,s)=>a+s.hints,0),'Apoyos solicitados')}</div><div class="parent-grid"><div class="card card-pad"><h2>Perfil de habilidades</h2><p class="small">Resultados registrados por área. No son puntuaciones diagnósticas.</p>${d.skills.map(s=>`<div class="skill-report"><div class="name">${s.emoji} ${esc(s.short)}</div><div class="progress-track"><div class="progress-fill" style="width:${s.accuracy}%"></div></div><div class="pct">${s.accuracy}%</div></div>`).join('')}</div><div class="card card-pad"><h2>Recomendación actual</h2><div class="challenge-row" style="margin:14px 0"><div class="challenge-art">${rec.emoji}</div><div><strong>${esc(rec.name)}</strong><div class="small muted">Nivel sugerido: ${esc(rec.levelLabel)}</div></div></div><p class="small">${esc(rec.reason)}</p><div class="auth-note">La recomendación se genera con reglas que consideran aciertos, reintentos y uso de pistas. Debe interpretarse como orientación de práctica.</div></div></div>`}
+function childrenView(){return `<section class="page family-dashboard children-management-page">
+ <button class="children-page-back" type="button" onclick="go('parent')"><span aria-hidden="true">←</span> Volver al panel familiar</button>
+ <span class="eyebrow">LECTOAI FAMILIA · PERFILES</span><h1 style="font-size:36px">Administrar estudiantes</h1>
+ <p>Agrega perfiles, actualiza sus datos o elimina los que ya no necesites. Cada estudiante entra escribiendo su nombre único.</p>
+ <div class="parent-grid family-manage-grid" style="align-items:start">
+  <div>${childForm()}</div>
+  <div class="card card-pad family-roster"><h2>Perfiles registrados</h2><p class="small">Administra los datos de cada estudiante desde aquí.</p>
+   ${state.children.length?state.children.map(c=>`<div class="history-item family-roster-item"><div class="roster-avatar">🧒</div><div class="roster-detail"><strong>${esc(c.name)}</strong><div class="small muted">${esc(c.grade)} · ${c.age} años</div><div class="child-access-note">✓ Acceso por nombre</div></div><div class="profile-actions roster-actions"><button class="btn btn-white btn-small" onclick="selectChild(${c.id})">Ver</button><button class="btn btn-white btn-small" onclick="editChildProfile(${c.id})">✏️ Editar</button><button class="btn btn-danger-outline btn-small" onclick="deleteChildProfile(${c.id})" aria-label="Eliminar ${esc(c.name)}">🗑</button></div></div>`).join(''):`<div class="empty">Todavía no hay perfiles. Registra al primer estudiante con el formulario.</div>`}
+  </div>
+ </div>
+ <div class="auth-note family-security-note">Importante: al eliminar un perfil también se eliminan sus actividades y reportes. Esta acción requiere confirmación y no se puede deshacer.</div>
+ </section>`}
+
+function reportsView(){const child=state.children.find(c=>c.id===state.activeChildId),d=state.dashboard;if(!child||!d)return `<section class="page"><span class="eyebrow">LECTOAI FAMILIA</span><h1 style="font-size:36px">Reportes de seguimiento</h1><p>Selecciona un estudiante desde el panel familiar para consultar o descargar su reporte.</p><div class="empty">No hay un estudiante seleccionado.<br><button class="btn btn-primary btn-small" style="margin-top:12px" onclick="go('parent')">Ir al panel familiar</button></div></section>`;const bars=d.history.slice(0,7).reverse().map((h,i)=>`<div class="bar-wrap"><div class="bar" style="height:${Math.max(5,h.accuracy)}%"></div><span class="bar-label">${i+1}</span></div>`).join('');return `<section class="page"><span class="eyebrow">LECTOAI FAMILIA · Reporte privado</span><h1 style="font-size:36px">Seguimiento de ${esc(child.name)}</h1><p>Consulta el historial, el desempeño por habilidad y descarga un resumen para acompañar la práctica.</p><div class="dashboard-hero"><div><h1 style="font-size:28px">${esc(child.name)} 📘</h1><p style="margin:0">${child.age} años · ${esc(child.grade)} · ${d.sessions} sesiones completadas</p></div><div class="mascot-mini">🦉</div></div><div class="parent-toolbar no-print" style="margin:15px 0"><button class="btn btn-primary" onclick="downloadReport()">⬇ Descargar reporte PDF</button><button class="btn btn-white" onclick="window.print()">Imprimir / Guardar</button></div><div class="parent-grid"><div class="card card-pad"><h2>Desempeño por habilidad</h2>${d.skills.map(s=>`<div class="skill-report"><div class="name">${s.emoji} ${esc(s.short)}</div><div class="progress-track"><div class="progress-fill" style="width:${s.accuracy}%"></div></div><div class="pct">${s.accuracy}%</div></div>`).join('')}</div><div class="card card-pad"><h2>Resultados por sesión</h2><p class="small">Porcentaje de respuestas correctas en las últimas actividades.</p>${d.history.length?`<div class="chart">${bars}</div>`:`<div class="empty">Todavía no hay sesiones completadas.</div>`}</div></div><div class="card card-pad" style="margin-top:15px"><h2>Historial de actividades</h2>${d.history.length?d.history.map(h=>`<div class="history-item"><div><strong>${h.emoji} ${esc(h.skillName)}</strong><div class="small muted">${h.date} · ${esc(h.levelLabel)} · ${h.hints} pistas · ${h.retries} reintentos</div></div><div style="text-align:right"><strong>${h.correct}/${h.total}</strong><div class="small muted">${h.accuracy}% de aciertos</div></div></div>`).join(''):`<div class="empty">Los resultados aparecerán aquí cuando el estudiante complete actividades.</div>`}</div><div class="auth-note" style="margin-top:14px">Este reporte describe respuestas registradas durante las actividades de LECTOAI. No es una prueba clínica, no diagnostica dislexia y no debe utilizarse como única base para decisiones educativas.</div></section>`}
+async function downloadReport(){try{const response=await fetch('/api/reports/pdf',{credentials:'same-origin'});if(!response.ok){const err=await response.json();throw new Error(err?.error?.message||'No se pudo generar el reporte.')}const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reporte_lectoai.pdf';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Reporte PDF descargado.')}catch(e){toast(e.message)}}
+function statCard(icon,label,value,sub){return `<div class="card stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${value}</div><div class="small muted">${sub}</div></div>`}
+function studentView(){
+ const d=state.dashboard||{skills:[],recommendation:{skillId:'letters',name:'Reconocimiento de letras',emoji:'🔤',level:'basic',levelLabel:'Básico',reason:'Empieza por aquí.'},points:0,stars:0,sessions:0,overallAccuracy:0};
+ const rec=d.recommendation||{};
+ const skills=d.skills?.length?d.skills:state.skills.map(s=>({...s,accuracy:0,sessions:0,total:0,nextLevel:'basic',levelSessions:{basic:0,intermediate:0,advanced:0}}));
+ const worldsVisited=skills.filter(s=>s.sessions>0).length;
+ return `<section class="page adventure-home">
+  <div class="adventure-welcome">
+   <div class="adventure-greeting"><span class="adventure-kicker">🌈 TU MUNDO LECTOAI · ADVENTURE WORLD</span><h1>¡Hola, ${esc(state.child?.name||'explorador')}!</h1><p>Hoy puede ser un gran día para descubrir palabras nuevas.</p>
+    <div class="adventure-score-row"><span>⭐ <b>${d.stars}</b> estrellas</span><span>🏆 <b>${d.points}</b> puntos</span><span>🎯 <b>${d.sessions}</b> aventuras</span></div>
+   </div>
+   <div class="adventure-oli"><div class="oli-cloud">¡Tú puedes!</div><div class="oli-big">🦉</div><span class="oli-twinkle twinkle-a">✦</span><span class="oli-twinkle twinkle-b">★</span></div>
+  </div>
+  <div class="adventure-columns">
+   <div class="adventure-map-card">
+    <div class="adventure-map-heading"><div><span class="map-kicker">🗺️ MAPA DE AVENTURAS</span><h2>¿A dónde vamos hoy?</h2><p>Toca un mundo para entrar y elegir tu nivel.</p></div><div class="map-progress-badge"><strong>${d.overallAccuracy||0}%</strong><small>tu progreso</small></div></div>
+    <div class="adventure-map">
+     <svg class="map-trail" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M78 175 C145 175 148 72 220 72 S290 175 360 175 S430 72 500 72 S570 175 640 175 S710 72 780 72 S850 175 922 175" fill="none" stroke="#d9e8df" stroke-width="17" stroke-linecap="round"/><path d="M78 175 C145 175 148 72 220 72 S290 175 360 175 S430 72 500 72 S570 175 640 175 S710 72 780 72 S850 175 922 175" fill="none" stroke="#91d9c4" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 17"/></svg>
+     ${skills.map((s,i)=>{const meta=WORLD_META[s.id]||{title:s.name,tagline:s.desc,scene:s.emoji};const counts=s.levelSessions||{basic:0,intermediate:0,advanced:0};const explored=Object.values(counts).filter(n=>n>0).length;const isRec=s.id===rec.skillId;return `<button class="map-stop map-stop-${i+1} ${isRec?'map-stop-recommended':''}" onclick="openWorld('${s.id}')" aria-label="Entrar a ${esc(meta.title)}">
+      ${isRec?'<span class="map-rec-tag">Oli recomienda</span>':''}
+      <span class="map-stop-orb">${s.emoji}</span>
+      <strong>${esc(s.short||meta.title)}</strong>
+      <small>${explored}/3 niveles explorados</small>
+      <span class="map-stop-progress"><i style="width:${Math.round(explored/3*100)}%"></i></span>
+     </button>`}).join('')}
+    </div>
+    <div class="map-bottom-note"><span>💚 No hay prisa: puedes repetir los niveles cuando quieras.</span><button onclick="go('rewards')">Ver mis logros →</button></div>
+   </div>
+   <aside class="adventure-side">
+    <div class="daily-quest-card"><div class="daily-quest-top"><span>✨ RETO PARA TI</span><span class="daily-quest-emoji">${rec.emoji||'📚'}</span></div><h3>${esc(rec.name||'Una nueva aventura')}</h3><p>${esc(rec.reason||'Practica con Oli a tu ritmo.')}</p><div class="daily-level">Nivel sugerido <b>${esc(rec.levelLabel||'Básico')}</b></div><button onclick="openWorld('${rec.skillId||'letters'}')">Entrar a este mundo <span>→</span></button></div>
+    <div class="adventure-progress-card"><div class="adventure-card-head"><strong>Mi colección</strong><span>⭐</span></div><div class="collection-stars">${d.stars}<small>estrellas</small></div><div class="collection-track"><i style="width:${Math.max(0,Math.min(100,(d.stars%20)*5))}%"></i></div><p>¡Sigue practicando para llenar tu colección!</p><button onclick="go('rewards')">Ver mis logros →</button></div>
+    <div class="adventure-oli-tip"><span>🦉</span><div><strong>Oli te dice</strong><p>${esc(state.oliMessage||'Cada intento te ayuda a aprender algo nuevo.')}</p><button onclick="oliCheer()">Dame ánimo ✨</button></div></div>
+   </aside>
+  </div>
+  <div class="adventure-footer">🎧 Puedes escuchar instrucciones · 💡 Puedes pedir pistas · 🌱 Aprendes a tu propio ritmo</div>
+ </section>`;
+}
+
+function skillCard(s){return `<div class="card skill-card"><div class="skill-top"><div class="skill-emoji bg-mint">${s.emoji}</div><div><h3>${esc(s.short)}</h3><span class="small muted">${s.sessions} sesiones · ${s.total} respuestas</span></div></div><p>${esc(s.desc)}</p><div class="progress-track"><div class="progress-fill" style="width:${s.accuracy}%"></div></div><div class="progress-label"><span>Respuestas correctas</span><span>${s.accuracy}%</span></div><button class="btn btn-soft btn-small" style="margin-top:12px;width:100%" onclick="go('activities')">Elegir nivel →</button></div>`}
+function activitiesView(){return studentView();}
+
+function openWorld(skillId){state.currentWorldId=skillId;go('world');}
+function getWorldSkill(){return (state.dashboard?.skills||state.skills).find(s=>s.id===state.currentWorldId)||state.skills.find(s=>s.id===state.currentWorldId);}
+function levelUnlocked(skill,level){
+ if(level==='basic')return true;
+ const counts=skill?.levelSessions||{};
+ return level==='intermediate'?(Number(counts.basic||0)>0||Number(counts.intermediate||0)>0||Number(counts.advanced||0)>0):(Number(counts.intermediate||0)>0||Number(counts.advanced||0)>0);
+}
+function worldView(){
+ const skill=getWorldSkill();
+ if(!skill)return `<section class="page"><button class="world-back-button" onclick="go('student')">← Volver al mapa</button><div class="empty">No encontramos este mundo.</div></section>`;
+ const meta=WORLD_META[skill.id]||{title:skill.name,tagline:skill.desc,story:skill.desc,color:'mint',scene:skill.emoji};
+ const counts=skill.levelSessions||{basic:0,intermediate:0,advanced:0};
+ const completed=Object.values(counts).filter(n=>n>0).length;
+ const levels=[
+  {key:'basic',number:'01',title:'Primeros pasos',subtitle:'Nivel básico',emoji:'🌱',desc:'Reconoce y practica paso a paso.'},
+  {key:'intermediate',number:'02',title:'Nuevos descubrimientos',subtitle:'Nivel intermedio',emoji:'🧭',desc:'Conecta pistas y aplica lo aprendido.'},
+  {key:'advanced',number:'03',title:'Gran aventura',subtitle:'Nivel avanzado',emoji:'🏆',desc:'Resuelve desafíos más completos.'}
+ ];
+ return `<section class="page world-detail world-level-path-page">
+  <button class="world-back-button" type="button" onclick="go('student')"><span>←</span> Volver al mapa de aventuras</button>
+  <div class="world-detail-hero world-theme-${meta.color}">
+   <div class="world-detail-copy"><span class="world-kicker">🗺️ TU AVENTURA · ${String(state.skills.findIndex(s=>s.id===skill.id)+1).padStart(2,'0')} DE 07</span><h1>${esc(meta.title)}</h1><h2>${esc(meta.tagline)}</h2><p>${esc(meta.story)}</p><div class="world-detail-progress"><div><strong>${completed}/3</strong><span>niveles explorados</span></div><div class="world-progress-track"><i style="width:${completed/3*100}%"></i></div></div></div>
+   <div class="world-detail-art"><span>${meta.scene}</span><div class="world-oli-mini">🦉</div><i>✦</i><b>★</b></div>
+  </div>
+  <div class="world-level-heading"><div><span class="eyebrow">🎯 TU CAMINO DE APRENDIZAJE</span><h2>Elige tu nivel</h2><p>Completa una aventura para abrir el siguiente. Puedes repetir los niveles disponibles.</p></div><div class="world-level-count"><strong>${completed}/3</strong><small>explorados</small></div></div>
+  <div class="level-adventure-path">
+   <svg class="level-path-line" viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true"><path d="M145 85 C250 10 340 10 450 85 S650 160 755 85" fill="none" stroke="#dcebe5" stroke-width="18" stroke-linecap="round"/><path d="M145 85 C250 10 340 10 450 85 S650 160 755 85" fill="none" stroke="#8bd7c1" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 15"/></svg>
+   ${levels.map((level,index)=>{const unlocked=levelUnlocked(skill,level.key);const sessions=Number(counts[level.key]||0);const isSuggested=skill.nextLevel===level.key;const status=!unlocked?'🔒 Se abre al avanzar':sessions?'✓ Nivel explorado':'Disponible';return `<div class="level-path-stop level-path-stop-${index+1} ${unlocked?'':'is-locked'} ${sessions?'is-completed':''} ${isSuggested&&unlocked?'is-suggested':''}">
+     ${isSuggested&&unlocked?'<span class="level-path-recommend">Oli recomienda</span>':''}
+     <button class="level-gate" ${unlocked?`onclick="startActivity('${skill.id}','${level.key}')"`:'disabled'} aria-label="${esc(level.title)}: ${status}">
+      <span class="level-gate-icon">${unlocked?level.emoji:'🔒'}</span><span class="level-gate-number">${level.number}</span>
+     </button>
+     <div class="level-gate-copy"><strong>${level.title}</strong><span>${level.subtitle}</span><small>${esc(status)}</small><p>${level.desc}</p>${sessions?`<em>${sessions} ${sessions===1?'aventura completada':'aventuras completadas'}</em>`:''}</div>
+    </div>`}).join('')}
+  </div>
+  <div class="world-oli-message"><span>🦉</span><div><strong>Un consejo de Oli</strong><p>Primero explora el nivel básico. Cuando termines una aventura, el siguiente camino se abrirá. ¡No hay prisa!</p></div></div>
+ </section>`;
+}
+async function startActivity(skillId,level='basic'){
+ state.currentWorldId=skillId;
+ try{
+  const r=await api(`/api/activities/${skillId}/start`,{method:'POST',body:{level}});
+  state.currentSkill=r.skill;state.currentLevel=r.level;state.activitySessionId=r.activitySessionId;
+  state.questions=r.questions;state.qIndex=0;state.feedback=null;state.selected=null;
+  state.orderSelection=[];state.matchMap={};state.matchLeftSelected=null;state.hintMessage=null;
+  state.oliMessage='Vamos paso a paso. Tú puedes.';go('exercise');
+ }catch(e){toast(e.message)}
+}
+function speak(text){if(!('speechSynthesis'in window)){toast('Este navegador no ofrece lectura de voz.');return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='es-ES';u.rate=.82;window.speechSynthesis.speak(u)}
+function renderChunks(text){return text.split(' ').map(word=>word.split('-').map(part=>`<span>${esc(part)}</span>`).join('<span aria-hidden="true">-</span>')).join('<span aria-hidden="true">&nbsp;</span>')}
+function exerciseView(){
+ const q=state.questions[state.qIndex],s=state.currentSkill;
+ if(!q||!s)return `<div class="empty">No hay una actividad activa.<button class="btn btn-primary" onclick="go('world')">Volver al mundo</button></div>`;
+ let input='';
+ if(q.type==='choice'){
+  input=`<div class="options">${q.options.map(o=>`<button class="option ${state.feedback&&state.selected===o?(state.feedback.correct?'correct':'wrong'):''}" ${state.feedback?'disabled':''} data-answer="${esc(o)}" onclick="chooseAnswer(this.dataset.answer)">${esc(o)}</button>`).join('')}</div>`;
+ }else if(q.type==='text'){
+  input=`<form class="text-answer" onsubmit="submitText(event)"><input id="typedAnswer" autocomplete="off" ${state.feedback?'disabled':''} placeholder="Escribe tu respuesta" aria-label="Escribe tu respuesta">${state.feedback?'':`<button class="btn btn-primary" type="submit">Comprobar</button>`}</form>`;
+ }else if(q.type==='order'){
+  const available=q.tokens.map((t,i)=>({token:t,index:i})).filter(t=>!state.orderSelection.some(x=>x.index===t.index));
+  input=`<p class="small muted">Toca las piezas en el orden correcto. Puedes tocar una pieza elegida para quitarla.</p><div class="built-answer">${state.orderSelection.length?state.orderSelection.map((x,i)=>`<button class="token selected" ${state.feedback?'disabled':''} onclick="removeToken(${i})">${esc(x.token)} ×</button>`).join(''):'<span class="small muted" style="align-self:center">Tu respuesta aparecerá aquí</span>'}</div><div class="token-bank">${available.map(t=>`<button class="token" ${state.feedback?'disabled':''} onclick="addToken(${t.index})">${esc(t.token)}</button>`).join('')}</div>${state.feedback?'':`<button class="btn btn-primary" onclick="submitOrder()" ${state.orderSelection.length!==q.tokens.length?'disabled':''}>Comprobar orden →</button>`}`;
+ }else if(q.type==='match'){
+  const used=Object.values(state.matchMap||{});
+  const rightOrder=q.pairs.map((_,i)=>i).reverse();
+  input=`<div class="match-instructions">Toca una tarjeta de la izquierda y luego su pareja de la derecha. ¡No necesitas arrastrar!</div>
+   <div class="match-board">
+    <div class="match-column"><div class="match-column-label">🔎 PALABRAS / PISTAS</div>
+     ${q.pairs.map((pair,i)=>`<button class="match-card match-left ${state.matchLeftSelected===i?'is-selected':''} ${state.matchMap[i]!==undefined?'is-matched':''}" ${state.feedback||state.matchMap[i]!==undefined?'disabled':''} onclick="selectMatchLeft(${i})"><span>${esc(pair.left)}</span>${state.matchMap[i]!==undefined?'<b>✓</b>':''}</button>`).join('')}
+    </div>
+    <div class="match-column"><div class="match-column-label">🧩 ENCUENTRA SU PAREJA</div>
+     ${rightOrder.map(i=>{const owner=Object.keys(state.matchMap||{}).find(k=>state.matchMap[k]===i);const matched=owner!==undefined;return `<button class="match-card match-right ${matched?'is-matched':''}" ${state.feedback||matched?'disabled':''} onclick="selectMatchRight(${i})"><span>${esc(q.pairs[i].right)}</span>${matched?'<b>✓</b>':''}</button>`}).join('')}
+    </div>
+   </div>
+   <div class="match-progress">${used.length} de ${q.pairs.length} parejas encontradas</div>`;
+ }
+ const reading=q.readText?`<div class="reading-content">${esc(q.readText)}</div>${state.accessPrefs.highlight&&q.readChunks?`<div class="reading-chunks" aria-label="Texto separado en sílabas">${renderChunks(q.readChunks)}</div>`:''}`:'';
+ const gameLabel={choice:'🔎 Encuentra',order:'🧩 Construye',text:'✍️ Escribe',match:'🧠 Une parejas'}[q.type]||'🎮 Misión';
+ return `<section class="page exercise-shell adventure-exercise">
+  <div class="exercise-top"><button class="btn btn-white btn-small" onclick="go('world')">← Salir del nivel</button><div class="step-dots">${state.questions.map((_,i)=>`<span class="step-dot ${i<=state.qIndex?'done':''}"></span>`).join('')}</div><span class="small muted">${qIndexLabel(state.qIndex+1,state.questions.length)}</span></div>
+  <div class="exercise-world-banner"><span>${s.emoji}</span><div><small>${esc(WORLD_META[s.id]?.title||s.name)} · ${esc(state.levels[state.currentLevel])}</small><strong>${gameLabel}</strong></div><span class="exercise-oli-badge">🦉 Oli te acompaña</span></div>
+  <div class="card exercise-card"><div class="exercise-emoji">${q.emoji}</div>${reading}<div class="question">${esc(q.prompt)}</div><button class="btn btn-white btn-small listen-prompt" data-prompt="${esc(q.prompt)}" onclick="speak(this.dataset.prompt)">🔊 Escuchar instrucción</button>${input}
+   ${state.hintMessage?`<div class="feedback try"><strong>💡 Pista de Oli</strong><br>${esc(state.hintMessage)}</div>`:''}
+   ${state.feedback?`<div class="feedback ${state.feedback.correct?'good':'try'}"><strong>${state.feedback.correct?'🎉 ¡Muy bien!':'💡 ¡Buen intento!'}</strong><br>${esc(state.feedback.correct?state.feedback.explanation:state.feedback.hint)}<div class="small" style="margin-top:5px">Intento ${state.feedback.attempt||1} de 3</div></div>`:''}
+   <div class="exercise-actions">${!state.feedback?`<button class="btn btn-soft" onclick="showHint()">💡 Necesito una pista</button>`:state.feedback.canRetry?`<button class="btn btn-primary" onclick="retryQuestion()">↻ Volver a intentar</button>`:`<button class="btn btn-primary" onclick="nextQuestion()">${state.qIndex===state.questions.length-1?'Ver resultado':'Siguiente ejercicio →'}</button>`}</div>
+  </div>
+  <div class="oli-note" style="margin-top:14px"><div class="oli-face">🦉</div><div><strong>Oli dice:</strong><p>${esc(state.feedback?(state.feedback.correct?'¡Lo lograste! Cada paso cuenta.':'No pasa nada. Respira, mira la pista y vuelve a intentarlo.'):state.oliMessage)}</p></div></div>
+ </section>`;
+}
+function qIndexLabel(current,total){return `${current} de ${total}`;}
+
+async function chooseAnswer(answer){if(state.feedback)return;await sendAnswer(answer)}
+function selectMatchLeft(index){if(state.feedback||state.matchMap[index]!==undefined)return;state.matchLeftSelected=index;render();}
+async function selectMatchRight(index){
+ if(state.feedback)return;
+ if(state.matchLeftSelected===null||state.matchLeftSelected===undefined){toast('Primero elige una tarjeta de la izquierda.');return;}
+ if(Object.values(state.matchMap).includes(index)){toast('Esa pareja ya está unida.');return;}
+ state.matchMap[state.matchLeftSelected]=index;
+ state.matchLeftSelected=null;
+ render();
+ const q=state.questions[state.qIndex];
+ if(Object.keys(state.matchMap).length===q.pairs.length){
+  const answer=q.pairs.map((pair,i)=>pair.left+q.pairs[state.matchMap[i]].right).join('');
+  await sendAnswer(answer);
+ }
+}async function submitText(e){e.preventDefault();const val=document.getElementById('typedAnswer')?.value?.trim();if(!val){toast('Escribe una respuesta antes de comprobar.');return}await sendAnswer(val)}async function submitOrder(){if(state.orderSelection.length!==state.questions[state.qIndex].tokens.length)return;await sendAnswer(state.orderSelection.map(x=>x.token).join(''))}
+async function sendAnswer(answer){const q=state.questions[state.qIndex];try{const r=await api(`/api/activity-sessions/${state.activitySessionId}/answer`,{method:'POST',body:{questionId:q.id,answer}});state.selected=answer;state.feedback=r;state.oliMessage=r.correct?'¡Qué buen trabajo! Estoy orgulloso de tu esfuerzo.':'No te preocupes, equivocarse también ayuda a aprender.';render();if(r.correct)celebrate()}catch(e){toast(e.message)}}
+function addToken(index){if(state.feedback)return;const q=state.questions[state.qIndex];if(state.orderSelection.some(x=>x.index===index))return;state.orderSelection.push({index,token:q.tokens[index]});render()}function removeToken(pos){if(state.feedback)return;state.orderSelection.splice(pos,1);render()}function retryQuestion(){state.feedback=null;state.selected=null;state.orderSelection=[];state.matchMap={};state.matchLeftSelected=null;render()}
+async function showHint(){const q=state.questions[state.qIndex];try{const r=await api(`/api/activity-sessions/${state.activitySessionId}/hint`,{method:'POST',body:{questionId:q.id}});state.hintMessage=r.hint;state.oliMessage='Aquí tienes una pista. ¡Tómate tu tiempo!';render();speak(r.hint)}catch(e){toast(e.message)}}
+async function nextQuestion(){if(state.qIndex<state.questions.length-1){state.qIndex++;state.selected=null;state.feedback=null;state.orderSelection=[];state.matchMap={};state.matchLeftSelected=null;state.hintMessage=null;state.oliMessage='¡Vamos con el siguiente reto!';render()}else{try{state.result=await api(`/api/activity-sessions/${state.activitySessionId}/finish`,{method:'POST',body:{}});await refreshDashboard();state.view='result';render();window.scrollTo({top:0,behavior:'smooth'})}catch(e){toast(e.message)}}}
+function resultView(){
+ const r=state.result||{},s=state.currentSkill;
+ const skill=(state.dashboard?.skills||[]).find(x=>x.id===s?.id);
+ const next={basic:'intermediate',intermediate:'advanced'}[state.currentLevel];
+ const nextOpen=next&&levelUnlocked(skill,next);
+ return `<section class="page result-adventure-page" style="max-width:850px;margin:0 auto">
+  <div class="card result-card adventure-result-card"><div class="result-emoji">${r.accuracy>=80?'🏆':'🌱'}</div><span class="eyebrow">MISIÓN COMPLETADA</span><h1 style="font-size:36px">¡Lo hiciste, ${esc(state.child?.name||'explorador')}!</h1><p>Terminaste una aventura de <strong>${esc(WORLD_META[s?.id]?.title||s?.name||'LECTOAI')}</strong> en el nivel ${esc(state.levels[state.currentLevel])}. ¡Cada intento cuenta!</p>
+   <div class="result-number">${r.accuracy||0}%</div><strong>Respuestas correctas</strong>
+   <div class="stats-grid" style="margin:22px 0"><div class="card stat"><div class="stat-top">Correctas <span>✅</span></div><div class="stat-value">${r.correct||0}/${r.total||0}</div></div><div class="card stat"><div class="stat-top">Puntos ganados <span>⭐</span></div><div class="stat-value">+${r.pointsEarned||0}</div></div><div class="card stat"><div class="stat-top">Estrellas <span>🌟</span></div><div class="stat-value">+${r.starsEarned||0}</div></div></div>
+   <div class="challenge result-oli-tip" style="text-align:left;margin:15px 0"><strong>🦉 Oli te recomienda</strong><p class="small" style="margin:7px 0 0">${esc(r.recommendation?.reason||'Sigue practicando a tu ritmo.')}</p></div>
+   <div class="result-action-grid"><button class="btn btn-soft" onclick="startActivity('${s?.id||'letters'}','${state.currentLevel}')">↻ Repetir nivel</button><button class="btn btn-white" onclick="openWorld('${s?.id||'letters'}')">🗺️ Volver a este mundo</button>${nextOpen?`<button class="btn btn-primary" onclick="startActivity('${s.id}','${next}')">Siguiente nivel →</button>`:`<button class="btn btn-primary" onclick="go('student')">Volver al mapa →</button>`}</div>
+  </div>
+ </section>`;
+}
+function rewardsView(){
+ const d=state.dashboard||{badges:[],stars:0,points:0,skills:[]};
+ const skills=d.skills||[];
+ const worldsVisited=skills.filter(s=>s.sessions>0).length;
+ const completedWorlds=skills.filter(s=>{const c=s.levelSessions||{};return c.basic>0&&c.intermediate>0&&c.advanced>0}).length;
+ const badges=[
+  {id:'first',emoji:'🌟',name:'Primer paso',desc:'Completa tu primera actividad.',unlocked:d.badges.includes('first')},
+  {id:'steady',emoji:'🔥',name:'Constancia',desc:'Completa tres sesiones.',unlocked:d.badges.includes('steady')},
+  {id:'perfect',emoji:'🏆',name:'¡Excelente!',desc:'Logra todas las respuestas correctas.',unlocked:d.badges.includes('perfect')},
+  {id:'stars',emoji:'⭐',name:'Coleccionista',desc:'Acumula 20 estrellas.',unlocked:d.badges.includes('stars')},
+  {id:'reader',emoji:'📖',name:'Pequeño lector',desc:'Practica lectura.',unlocked:d.badges.includes('reader')},
+  {id:'writer',emoji:'✏️',name:'Gran escritor',desc:'Practica escritura.',unlocked:d.badges.includes('writer')},
+  {id:'worlds3',emoji:'🗺️',name:'Explorador',desc:'Visita tres mundos diferentes.',unlocked:worldsVisited>=3},
+  {id:'worlds7',emoji:'🌈',name:'Viajero de mundos',desc:'Prueba actividades en los siete mundos.',unlocked:worldsVisited>=7},
+  {id:'worldmaster',emoji:'👑',name:'Maestro de un mundo',desc:'Completa los tres niveles de un mundo.',unlocked:completedWorlds>=1}
+ ];
+ return `<section class="page rewards-adventure"><span class="eyebrow">🏅 LECTOAI KIDS · MI COLECCIÓN</span><h1 style="font-size:36px">¡Mira todo lo que has logrado!</h1><p>Cada estrella reconoce tu esfuerzo, tu práctica y tus ganas de aprender.</p><div class="dashboard-hero"><div><h1 style="font-size:28px">⭐ ${d.stars} estrellas</h1><p style="margin:0">Has conseguido ${d.points} puntos y visitado ${worldsVisited} de 7 mundos.</p></div><div class="mascot-mini">🦉</div></div><div class="reward-world-summary"><div><strong>${worldsVisited}/7</strong><span>Mundos visitados</span></div><div><strong>${completedWorlds}</strong><span>Mundos completados</span></div><div><strong>${badges.filter(b=>b.unlocked).length}/9</strong><span>Medallas ganadas</span></div></div><h2 class="reward-section-title">Mis medallas</h2><div class="badge-grid">${badges.map(b=>`<div class="card badge-card ${b.unlocked?'':'locked'}"><div class="badge-icon">${b.emoji}</div><strong>${b.name}</strong><p class="small" style="margin:6px 0">${b.desc}</p><span class="small">${b.unlocked?'✓ Desbloqueado':'🔒 Por desbloquear'}</span></div>`).join('')}</div></section>`;
+}
+function loadPrefs(){const key='lectoai_access_'+(state.child?.id||'guest');try{state.accessPrefs={...state.accessPrefs,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}}
+function savePrefs(){const key='lectoai_access_'+(state.child?.id||'guest');localStorage.setItem(key,JSON.stringify(state.accessPrefs));applyPrefs()}
+function applyPrefs(){const root=document.documentElement;root.style.setProperty('--read-size',state.accessPrefs.font==='large'?'25px':state.accessPrefs.font==='small'?'18px':'21px');root.style.setProperty('--read-leading',state.accessPrefs.spacing==='wide'?'2':state.accessPrefs.spacing==='extra'?'2.25':'1.7');document.body.classList.toggle('calm-mode',!!state.accessPrefs.calm);document.body.classList.toggle('reduce-motion',!!state.accessPrefs.motion)}
+function accessibilityView(){return `<section class="page"><span class="eyebrow">LECTOAI KIDS · Personalización</span><h1 style="font-size:36px">Mi modo de lectura</h1><p>Ajusta la presentación para que leer las actividades te resulte más cómodo. Estos cambios solo modifican cómo se ve la pantalla.</p><div class="settings-grid"><div class="card setting"><div><strong>Tamaño de letra</strong><p>Elige letras más pequeñas o grandes.</p></div><select onchange="setPref('font',this.value)"><option value="small" ${state.accessPrefs.font==='small'?'selected':''}>Pequeña</option><option value="medium" ${state.accessPrefs.font==='medium'?'selected':''}>Mediana</option><option value="large" ${state.accessPrefs.font==='large'?'selected':''}>Grande</option></select></div><div class="card setting"><div><strong>Espacio entre líneas</strong><p>Deja más espacio entre renglones.</p></div><select onchange="setPref('spacing',this.value)"><option value="normal" ${state.accessPrefs.spacing==='normal'?'selected':''}>Normal</option><option value="wide" ${state.accessPrefs.spacing==='wide'?'selected':''}>Amplio</option><option value="extra" ${state.accessPrefs.spacing==='extra'?'selected':''}>Muy amplio</option></select></div><label class="card setting"><div><strong>Resaltar sílabas</strong><p>Mostrar el texto separado en partes cuando esté disponible.</p></div><input type="checkbox" ${state.accessPrefs.highlight?'checked':''} onchange="setPref('highlight',this.checked)"></label><label class="card setting"><div><strong>Reducir elementos visuales</strong><p>Disminuir decoraciones y sombras.</p></div><input type="checkbox" ${state.accessPrefs.calm?'checked':''} onchange="setPref('calm',this.checked)"></label><label class="card setting"><div><strong>Reducir animaciones</strong><p>Usar transiciones más discretas.</p></div><input type="checkbox" ${state.accessPrefs.motion?'checked':''} onchange="setPref('motion',this.checked)"></label></div><div class="card card-pad" style="margin-top:16px"><h2>Vista previa</h2><div class="reading-content">La mariposa vuela sobre las flores del jardín.</div><div class="reading-chunks">La ma-ri-po-sa vue-la so-bre las flo-res del jar-dín.</div><button class="btn btn-white btn-small" onclick="resetPrefs()">Restablecer preferencias</button></div><p class="footer-note">Las opciones de accesibilidad son preferencias de visualización; no constituyen un tratamiento ni garantizan mejoras en la lectura.</p></section>`}
+function setPref(key,value){state.accessPrefs[key]=value;savePrefs();render()}function resetPrefs(){state.accessPrefs={font:'medium',spacing:'normal',highlight:true,calm:false,motion:false};savePrefs();render();toast('Preferencias restablecidas.')}
+function oliCheer(){const msgs=['¡Lo estás haciendo muy bien!','Cada intento es una oportunidad para aprender.','Puedes escuchar la instrucción otra vez si lo necesitas.','No hay apuro: aprende a tu ritmo.','¡Estoy feliz de acompañarte!'];state.oliMessage=msgs[Math.floor(Math.random()*msgs.length)];render()}
+let noticeData=null, noticeOwner=null, noticeLoading=false, noticeRefreshPending=false, noticeError='';
+async function loadNotices(refreshView=false){
+ if(state.role!=='parent')return;if(noticeLoading){if(refreshView)noticeRefreshPending=true;return;}
+ const owner=state.user?.id;noticeLoading=true;
+ try{const data=await api('/api/notifications');if(state.role!=='parent'||state.user?.id!==owner)return;noticeData=data;noticeOwner=owner;noticeError='';}
+ catch(e){noticeError=e.message;}
+ finally{noticeLoading=false;updateNoticeBadge();const refresh=refreshView||noticeRefreshPending;noticeRefreshPending=false;if(refresh&&state.role==='parent'&&state.view==='notifications')render();if(state.role==='parent'&&state.user?.id!==owner)loadNotices(state.view==='notifications');}
+}
+function updateNoticeBadge(){const n=document.getElementById('noticeCount');if(n){const count=noticeOwner===state.user?.id?(noticeData?.unread||0):0;n.textContent=count>99?'99+':count;n.hidden=!count;}}
+function openNotices(){go('notifications');loadNotices(true);}
+function noticeDate(v){try{return new Date(v).toLocaleString('es-BO',{dateStyle:'short',timeStyle:'short'});}catch(e){return v||'';}}
+function notificationsView(){
+ if(state.role!=='parent')return '<div class="empty">Sección privada.</div>';
+ const d=noticeOwner===state.user?.id?noticeData:null;
+ const emailLabels={off:'Solo en la web',unconfigured:'Correo sin configurar',pending:'Correo en cola',sending:'Envío en proceso o por verificar',sent:'Correo enviado al servidor SMTP',failed:'No se pudo enviar el correo'};
+ const icons={inactive:'🌱',achievement:'🏆',reinforcement:'💡',weekly:'📅'};
+ return `<section class="page notice-page"><button class="world-back-button" onclick="go('parent')">← Volver al panel familiar</button><div class="notice-hero"><div><span class="eyebrow">LECTOAI FAMILIA · 4.1</span><h1>Notificaciones</h1><p>Acompaña sus pequeños pasos, sin presiones.</p></div><div class="notice-hero-icon">🔔</div></div>
+ ${noticeError?`<div class="form-error">${esc(noticeError)} <button class="btn btn-white btn-small" onclick="loadNotices(true)">Reintentar</button></div>`:''}
+ ${!d?'<div class="card card-pad">Consultando avisos…</div>':`<div class="notice-layout"><div class="card card-pad"><div class="notice-heading"><div><h2>Bandeja de avisos</h2><p>${d.unread} sin leer · últimos 100 avisos</p><button class="notice-read" onclick="loadNotices(true)">↻ Actualizar avisos</button></div><button class="btn btn-white btn-small" onclick="markNotices()" ${d.unread?'':'disabled'}>Marcar todo como leído</button></div>
+ ${d.notifications.length?d.notifications.map(n=>`<article class="notice-item ${n.read_at?'':'unread'}"><div class="notice-icon">${icons[n.kind]||'🔔'}</div><div class="notice-content"><div class="notice-title"><strong>${esc(n.title)}</strong>${n.read_at?'':'<span class="notice-new">Nuevo</span>'}</div><p>${esc(n.message)}</p><small>${esc(noticeDate(n.created_at))} · ${esc(emailLabels[n.email_status]||'Solo en la web')}</small>${n.read_at?'':`<button class="notice-read" onclick="markNotices(${n.id})">Marcar como leído</button>`}</div></article>`).join(''):'<div class="notice-empty"><span>🦉</span><h3>Todo al día</h3><p>Los avisos aparecerán aquí cuando corresponda.</p></div>'}</div>
+ <div class="card card-pad"><h2>Preferencias por estudiante</h2><p class="small">Elige los avisos de cada perfil. Puedes cambiarlos cuando quieras.</p><div class="notice-smtp ${d.smtpConfigured?'ready':''}">${d.smtpConfigured?'✓ Servicio de correo configurado.':'ⓘ Correo aún no configurado. Los avisos web funcionan sin él.'}</div>
+ ${d.children.length?d.children.map(c=>`<form class="notice-pref" onsubmit="saveNoticePrefs(event,${c.id})"><h3>🧒 ${esc(c.name)}</h3><label class="notice-check"><input name="inactive" type="checkbox" ${c.preferences.inactive?'checked':''}> Recordatorio de inactividad</label><label class="notice-days">Después de <select name="days">${[1,3,5,7].map(n=>`<option value="${n}" ${n===c.preferences.days?'selected':''}>${n} ${n===1?'día':'días'}</option>`).join('')}</select></label><label class="notice-check"><input type="checkbox" name="achievements" ${c.preferences.achievements?'checked':''}> Logros al completar un mundo</label><label class="notice-check"><input type="checkbox" name="reinforcement" ${c.preferences.reinforcement?'checked':''}> Sugerencias de refuerzo</label><label class="notice-check"><input type="checkbox" name="weekly" ${c.preferences.weekly?'checked':''}> Resumen semanal (domingo)</label><label class="notice-check notice-email"><input type="checkbox" name="email" ${c.preferences.email?'checked':''}> Recibir también por correo</label><p class="small">Destino: ${esc(state.user?.email||'correo de tu cuenta')}. El correo no incluye nombres ni resultados infantiles.</p><button type="submit" class="btn btn-primary">Guardar preferencias</button><div class="notice-save-status" role="status"></div></form>`).join(''):'<p class="small">Registra un estudiante para configurar avisos.</p>'}</div></div>`}
+ <p class="footer-note">Los avisos son orientativos. No se envían recordatorios repetidos durante el mismo período de inactividad. El servidor debe estar encendido para revisar y enviar correos.</p></section>`;
+}
+async function saveNoticePrefs(e,id){e.preventDefault();const form=e.currentTarget, btn=e.submitter;btn.disabled=true;const f=new FormData(form),data={days:Number(f.get('days'))};for(const key of ['inactive','achievements','reinforcement','weekly','email'])data[key]=f.has(key);const status=form.querySelector('.notice-save-status');try{await api(`/api/notifications/preferences/${id}`,{method:'POST',body:data});if(noticeData){const child=noticeData.children.find(c=>c.id===id);if(child)child.preferences=data;}status.textContent='✓ Preferencias guardadas';loadNotices(false);}catch(e){status.textContent=e.message;}finally{btn.disabled=false;}}
+async function markNotices(id){try{await api(id?`/api/notifications/${id}/read`:'/api/notifications/read-all',{method:'POST',body:{}});await loadNotices(true);}catch(e){toast(e.message);}}
+setInterval(()=>{if(state.role==='parent')loadNotices(false);},45000);
+
+init();
+</script>
+</body></html>

@@ -1,0 +1,35 @@
+LECTOAI 4.1 - ADVENTURE WORLD
+
+WINDOWS
+1. Descomprime LECTOAI_4.1_FAMILIA.zip.
+2. Abre la carpeta LECTOAI_4.1_FAMILIA.
+3. Instala Python 3.10 o superior si aún no lo tienes (marca Add Python to PATH).
+4. Haz doble clic en iniciar_windows.bat.
+5. Se abrirá el navegador. Si el puerto 8000 está ocupado, se utilizará otro puerto libre.
+
+CONSERVAR TUS DATOS DE LA VERSION ANTERIOR
+1. Detén el servidor anterior con Ctrl + C.
+2. Haz una copia de respaldo del archivo data/lectoai.sqlite3 de tu versión anterior.
+3. Copia ese archivo dentro de la carpeta data de LECTOAI 4.1.
+4. Ejecuta iniciar_windows.bat.
+
+EXPERIENCIA DEL ESTUDIANTE
+1. Ingresa con el nombre del estudiante registrado por el adulto.
+2. En el mapa aparecen siete mundos.
+3. Toca un mundo para entrar a su pantalla de niveles.
+4. El nivel Básico siempre está disponible.
+5. Completa una aventura Básica para abrir Intermedio.
+6. Completa una aventura Intermedia para abrir Avanzado.
+7. Cada nivel contiene cinco ejercicios: Encuentra, Construye, Escribe y Une parejas.
+8. Al terminar, revisa tus estrellas y elige repetir, volver al mundo o avanzar al siguiente nivel.
+
+PANEL FAMILIAR
+Se conservan los perfiles, el seguimiento, la edición, la eliminación con confirmación y los reportes PDF.
+
+IMPORTANTE
+- No abras index.html directamente: el servidor Python debe estar funcionando.
+- LECTOAI es un prototipo académico de apoyo educativo complementario. No diagnostica ni trata la dislexia.
+- Para uso público con menores se requiere revisar privacidad, consentimiento, seguridad y validación pedagógica especializada.
+
+NOTIFICACIONES
+En el panel familiar pulsa Avisos. Configura el intervalo de inactividad, guarda tus preferencias y revisa los avisos. Por defecto funciona dentro de la web; para correo real consulta NOTIFICACIONES.md. El servidor debe seguir encendido.

@@ -1,0 +1,16 @@
+services:
+  lectoai:
+    build: .
+    container_name: lectoai-web
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      LECTOAI_DATA_DIR: /app/data
+      LECTOAI_COOKIE_SECURE: "0"
+    volumes:
+      - lectoai_data:/app/data
+    restart: unless-stopped
+volumes:
+  lectoai_data:

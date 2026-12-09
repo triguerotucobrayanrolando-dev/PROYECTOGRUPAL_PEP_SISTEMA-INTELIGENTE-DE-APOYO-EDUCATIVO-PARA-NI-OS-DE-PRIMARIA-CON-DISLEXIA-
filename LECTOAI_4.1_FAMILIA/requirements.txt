@@ -1,0 +1,1 @@
+# No hay dependencias externas. Se utiliza Python 3.10+ y su biblioteca estándar.
